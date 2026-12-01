@@ -5,8 +5,8 @@ Porto,239
 Oeiras,195
 Vila Nova de Gaia,189
 Loulé,178
-Sintra,169
-Matosinhos,161
+Sintra,170
+Matosinhos,162
 Loures,148
 Braga,139
 Vila Franca de Xira,134
@@ -15,7 +15,7 @@ Albufeira,125
 Barreiro,124
 Guimarães,124
 Almada,119
-Coimbra,115
+Coimbra,116
 Viseu,110
 Montijo,104
 Amadora,94
@@ -28,8 +28,8 @@ Seixal,74
 Maia,73
 Portimão,71
 Vila do Conde,69
+Grândola,68
 Aveiro,67
-Grândola,67
 Beja,65
 Viana do Castelo,65
 Évora,65
@@ -46,10 +46,10 @@ Penafiel,53
 Guarda,51
 Covilhã,49
 Valongo,47
+Vila Real,47
 São João da Madeira,46
 Caldas da Rainha,45
 Vila Nova de Famalicão,45
-Vila Real,45
 Mealhada,44
 Alcobaça,42
 Tomar,42
@@ -74,20 +74,20 @@ Felgueiras,31
 Ílhavo,31
 Fundão,30
 Ponte de Lima,30
-Alcácer do Sal,28
+Alcácer do Sal,29
+Vila Real de Santo António,29
 Amarante,28
 Estarreja,28
 "Lagoa, Faro",28
+Anadia,27
 Lamego,27
 Marinha Grande,27
 Trofa,27
-Vila Real de Santo António,27
 Lousada,26
 Sesimbra,26
 Albergaria-a-Velha,25
 Paços de Ferreira,25
 Peniche,25
-Anadia,24
 Bragança,24
 Caminha,24
 Tavira,24
@@ -223,6 +223,7 @@ Arraiolos,4
 "Calheta, Madeira",4
 Camarate,4
 Campo Maior,4
+Carrazeda de Ansiães,4
 Gouveia,4
 Leça da Palmeira,4
 Marvão,4
@@ -254,7 +255,6 @@ Alverca,3
 Avintes,3
 Avis,3
 Borba,3
-Carrazeda de Ansiães,3
 Castelo de Vide,3
 Crato,3
 Ericeira,3

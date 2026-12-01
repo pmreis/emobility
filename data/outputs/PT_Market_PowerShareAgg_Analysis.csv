@@ -1,7 +1,7 @@
 OperatorAbb,OperatorName,Total Power (kW)
-GRG,Grupo Galp (GLP+GLG+MLT),218631
-FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",170370
-HRZ,"Powerdot, S.A",168755
+GRG,Grupo Galp (GLP+GLG+MLT),218719
+FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",172110
+HRZ,"Powerdot, S.A",170355
 EDP,EDP Comercial,162050
 CNT,"Modelo Continente Hipermercados, S.A.",77128
 ATL,"Atlante Infra Portugal, S.A",72585
@@ -14,8 +14,8 @@ HLX,"Helexia II Energy Services, Lda.",26428
 PRI,"Prio.E Mobility Solutions, Lda",22782
 CPS,Cepsa Portuguesa Petroleos,21850
 EPK,Telpark,12978
-IBD,"Iberdrola Clientes Portugal, Unipessoal, Lda",10119
-DTE,"DTE, Instalacoes Especiais",9931
+DTE,"DTE, Instalacoes Especiais",10251
+IBD,"Iberdrola Clientes Portugal, Unipessoal, Lda",10205
 ZUP,"Grupo Easycharger, SL",9622
 VIA,"Via Verde Transição Energética, S.A.",9075
 ENB,"Enable Mobility Solutions, S.A.",8810
@@ -24,7 +24,7 @@ EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.
 ECI,ECOINSIDE,4498
 MOO,Siva - Sociedade de Importação de Veículos Automóveis,3251
 SEG,SEGMA - Serviços de Engenharia Gestão e Manutenção Lda,2941
-ACC,"ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA",2358
+ACC,"ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA",2380
 EVI,EVIO - Electrical Mobility,2277
 KLS,"Kilometer Low Cost II Serviços, SA",2173
 EVC,"EVCE POWER, LDA. / MOBISMART",2128
@@ -40,6 +40,7 @@ VEI,Veimonte Lda,1122
 HEX,"HEXAGONAL OCEAN, LDA",1092
 HGP,"High Green Power, Unipessoal Lda.",808
 LUZ,"LUSIADAENERGIA, S.A.",738
+GLD,Gold Energy,613
 CIR,"Circuitos Energy Solutions, Lda.",604
 ALF,Alfa Energia,586
 GEN,Generation Journey Lda,572
@@ -56,7 +57,6 @@ SFF,"Superfafe- supermercados,lda",324
 FRR,"FRONTROW, LDA",316
 PRP,"PROPEL - PRODUTOS DE PETRÓLEO, LDA",286
 SDB,SodiBraga - Supermercados Lda,284
-GLD,Gold Energy,269
 PAR,Parinox Energia,268
 CGG,Cargga Inteligente,264
 PTE,"PETROTERMICA ENERGIA, S.A.",240
