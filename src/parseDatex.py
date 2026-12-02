@@ -369,9 +369,10 @@ def parse_datex(datexInMemory, default_country):
                 continue
 
             for conn_idx, connector in enumerate(connectors, start=1):
+                plug_id = make_plug_id(refill_point_id, conn_idx)
                 plug_design = element_text(connector.find('.//ns6:connectorType', ns))
                 if plug_design is None:
-                    logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_id}')
+                    logError(data, site_id, f'ConnectorType is missing on Plug {plug_id}')
                     continue
 
                 voltage_text = element_text(connector.find('.//ns6:voltage', ns))
@@ -380,25 +381,25 @@ def parse_datex(datexInMemory, default_country):
 
                 # Defaults match db_schema.sql when ES (or others) omit electrical fields
                 if voltage_text is None:
-                    logError(data, site_id, f'Voltage is missing on RefillPoint {refill_id}')
+                    logError(data, site_id, f'Voltage is missing on Plug {plug_id}')
                     voltage = 400
                 else:
                     voltage = int(float(voltage_text))
 
                 if current_text is None:
-                    logError(data, site_id, f'Current is missing on RefillPoint {refill_id}')
+                    logError(data, site_id, f'Current is missing on Plug {plug_id}')
                     current = 16
                 else:
                     current = int(float(current_text))
 
                 if max_power_text is None:
-                    logError(data, site_id, f'MaxPower is missing on RefillPoint {refill_id}')
+                    logError(data, site_id, f'MaxPower is missing on Plug {plug_id}')
                     max_power = 11000
                 else:
                     max_power = int(float(max_power_text))
 
                 plug = {
-                    'PlugId': make_plug_id(refill_point_id, conn_idx),
+                    'PlugId': plug_id,
                     'ChargerId': site_id,
                     'RefillPointId': refill_point_id,
                     'PlugDesign': plug_design,
@@ -623,9 +624,10 @@ def parse_datex_json(datexInMemory, default_country):
                     logError(data, site_id, f'Connector is missing on RefillPoint {refill_id}')
                     continue
 
+                plug_id = make_plug_id(refill_point_id, conn_idx)
                 plug_design = json_text(connector.get('connectorType'))
                 if plug_design is None:
-                    logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_id}')
+                    logError(data, site_id, f'ConnectorType is missing on Plug {plug_id}')
                     continue
 
                 voltage_text = json_text(connector.get('voltage'))
@@ -634,25 +636,25 @@ def parse_datex_json(datexInMemory, default_country):
 
                 # Defaults match db_schema.sql when a publisher omits electrical fields
                 if voltage_text is None:
-                    logError(data, site_id, f'Voltage is missing on RefillPoint {refill_id}')
+                    logError(data, site_id, f'Voltage is missing on Plug {plug_id}')
                     voltage = 400
                 else:
                     voltage = int(float(voltage_text))
 
                 if current_text is None:
-                    logError(data, site_id, f'Current is missing on RefillPoint {refill_id}')
+                    logError(data, site_id, f'Current is missing on Plug {plug_id}')
                     current = 16
                 else:
                     current = int(float(current_text))
 
                 if max_power_text is None:
-                    logError(data, site_id, f'MaxPower is missing on RefillPoint {refill_id}')
+                    logError(data, site_id, f'MaxPower is missing on Plug {plug_id}')
                     max_power = 11000
                 else:
                     max_power = int(float(max_power_text))
 
                 data['plugs'].append({
-                    'PlugId': make_plug_id(refill_point_id, conn_idx),
+                    'PlugId': plug_id,
                     'ChargerId': site_id,
                     'RefillPointId': refill_point_id,
                     'PlugDesign': plug_design,
