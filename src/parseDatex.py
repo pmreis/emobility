@@ -1,5 +1,6 @@
 import hashlib
 import sqlite3
+import time
 import xml.etree.ElementTree as et
 import os.path as osp
 from datetime import datetime as dt
@@ -84,13 +85,29 @@ def static_source_name(country_iso, datex_format):
     ext = 'json' if datex_format.upper() == 'JSON' else 'xml'
     return f'{country_iso}_NAP_Static.{ext}'
 
-def download_static(url):
+def download_static(url, attempts=3, base_delay_seconds=2):
     headers = {}
     if 'digitraffic.fi' in url:
         headers['Digitraffic-User'] = 'emobility-repo/parseDatex'
-    response = requests.get(url, headers=headers, timeout=300, verify=False)
-    response.raise_for_status()
-    return response.content
+
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.get(url, headers=headers, timeout=300, verify=False)
+            response.raise_for_status()
+            return response.content
+        except Exception as error:
+            last_error = error
+            if attempt >= attempts:
+                break
+            delay = base_delay_seconds * (2 ** (attempt - 1))
+            print(
+                f'download attempt {attempt}/{attempts} failed: {error}; '
+                f'retrying in {delay}s'
+            )
+            time.sleep(delay)
+
+    raise last_error
 
 def content_hash(content):
     return hashlib.sha256(content).hexdigest()
@@ -808,31 +825,35 @@ def main():
         last_hash = country_row['LastDataHash']
         source_name = static_source_name(country, datex_format)
 
-        print(f'{country}: downloading {source_url}')
-        content = download_static(source_url)
-        new_hash = content_hash(content)
+        try:
+            print(f'{country}: downloading {source_url}')
+            content = download_static(source_url)
+            new_hash = content_hash(content)
 
-        if last_hash is not None and new_hash == last_hash:
-            print(f'{country}: unchanged ({new_hash[:12]}…), skip ingest')
-        else:
-            print(f'{country}: changed, updating Countries and ingesting')
-            save_static_gz(source_name, content)
-            update_country_ingest_meta(conn, country, new_hash)
-            any_change = True
-
-            if datex_format.upper() != 'XML':
-                print(f'{country}: DatexFormat={datex_format} not implemented yet ({source_name})')
+            if last_hash is not None and new_hash == last_hash:
+                print(f'{country}: unchanged ({new_hash[:12]}…), skip ingest')
             else:
-                datex = content.decode('utf-8-sig')
-                data = parse_datex(datex, country)
-                insert_operators(conn, data)
-                insert_or_update_chargers(conn, data)
-                tmp_chargers_deltas(conn, data, country)
-                insert_plugs(conn, data)
-                insert_errors(conn, data)
-                generate_output_csvs(conn, country)
+                print(f'{country}: changed, updating Countries and ingesting')
+                save_static_gz(source_name, content)
+                update_country_ingest_meta(conn, country, new_hash)
+                any_change = True
 
-        generate_charts(conn, country)
+                if datex_format.upper() != 'XML':
+                    print(f'{country}: DatexFormat={datex_format} not implemented yet ({source_name})')
+                else:
+                    datex = content.decode('utf-8-sig')
+                    data = parse_datex(datex, country)
+                    insert_operators(conn, data)
+                    insert_or_update_chargers(conn, data)
+                    tmp_chargers_deltas(conn, data, country)
+                    insert_plugs(conn, data)
+                    insert_errors(conn, data)
+                    generate_output_csvs(conn, country)
+
+            generate_charts(conn, country)
+        except Exception as error:
+            print(f'{country}: failed, continuing with next country — {error}')
+            continue
 
     if any_change:
         conn.execute("VACUUM")
