@@ -241,6 +241,11 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 - Access: **open API/download, no account** (CC BY 4.0)
 - Finding (Nov 2026 probe): open national DATEX II snapshot (~3.9k sites / ~22k connectors). Schema matches Energy Infrastructure; electrical fields are present, but some CPOs publish **zero/odd voltage or current** (and occasional connector-type mismatches), so not a clean 10
 
+#### Deployed chargers in the last 30 days
+
+ ![FI_Deployed](data/outputs/FI_Last30DayDeployedChargers.png)
+* Chart data source = Fintraffic / Digitraffic AFIR
+
 ### FR - France
 
 - NAP: https://transport.data.gouv.fr
