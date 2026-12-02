@@ -41,7 +41,7 @@ create table RefillPoints (
 create index idx_RefillPoints_ChargerId on RefillPoints (ChargerId);
 
 create table Plugs (
-    PlugId varchar(64) not null,
+    PlugId varchar(64) not null,          -- RefillPointId for 1st connector, RefillPointId#<n> for 2nd+
     ChargerId varchar(64) not null,
     RefillPointId varchar(64) not null,
     PlugDesign varchar(30) not null,

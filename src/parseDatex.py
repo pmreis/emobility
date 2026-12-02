@@ -62,6 +62,11 @@ def parse_max_power_watts(value_text):
     except (ValueError, TypeError):
         return None
 
+def make_plug_id(refill_point_id, connector_index):
+    if connector_index <= 1:
+        return refill_point_id
+    return f'{refill_point_id}#{connector_index}'
+
 def extract_city(site, ns):
     city = element_text(site.find('.//ns2:city/ns:values/ns:value', ns))
     if city is not None:
@@ -356,50 +361,53 @@ def parse_datex(datexInMemory, default_country):
                 'MaxPower': rp_max_power
             })
 
-            connector = refill_point.find('.//ns6:connector', ns)
-            if connector is None:
+            connectors = refill_point.findall('./ns6:connector', ns)
+            if not connectors:
+                connectors = refill_point.findall('.//ns6:connector', ns)
+            if not connectors:
                 logError(data, site_id, f'Connector is missing on RefillPoint {refill_id}')
                 continue
 
-            plug_design = element_text(connector.find('.//ns6:connectorType', ns))
-            if plug_design is None:
-                logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_id}')
-                continue
+            for conn_idx, connector in enumerate(connectors, start=1):
+                plug_design = element_text(connector.find('.//ns6:connectorType', ns))
+                if plug_design is None:
+                    logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_id}')
+                    continue
 
-            voltage_text = element_text(connector.find('.//ns6:voltage', ns))
-            current_text = element_text(connector.find('.//ns6:maximumCurrent', ns))
-            max_power_text = element_text(connector.find('.//ns6:maxPowerAtSocket', ns))
+                voltage_text = element_text(connector.find('.//ns6:voltage', ns))
+                current_text = element_text(connector.find('.//ns6:maximumCurrent', ns))
+                max_power_text = element_text(connector.find('.//ns6:maxPowerAtSocket', ns))
 
-            # Defaults match db_schema.sql when ES (or others) omit electrical fields
-            if voltage_text is None:
-                logError(data, site_id, f'Voltage is missing on RefillPoint {refill_id}')
-                voltage = 400
-            else:
-                voltage = int(float(voltage_text))
+                # Defaults match db_schema.sql when ES (or others) omit electrical fields
+                if voltage_text is None:
+                    logError(data, site_id, f'Voltage is missing on RefillPoint {refill_id}')
+                    voltage = 400
+                else:
+                    voltage = int(float(voltage_text))
 
-            if current_text is None:
-                logError(data, site_id, f'Current is missing on RefillPoint {refill_id}')
-                current = 16
-            else:
-                current = int(float(current_text))
+                if current_text is None:
+                    logError(data, site_id, f'Current is missing on RefillPoint {refill_id}')
+                    current = 16
+                else:
+                    current = int(float(current_text))
 
-            if max_power_text is None:
-                logError(data, site_id, f'MaxPower is missing on RefillPoint {refill_id}')
-                max_power = 11000
-            else:
-                max_power = int(float(max_power_text))
+                if max_power_text is None:
+                    logError(data, site_id, f'MaxPower is missing on RefillPoint {refill_id}')
+                    max_power = 11000
+                else:
+                    max_power = int(float(max_power_text))
 
-            plug = {
-                'PlugId': refill_point_id,
-                'ChargerId': site_id,
-                'RefillPointId': refill_point_id,
-                'PlugDesign': plug_design,
-                'Voltage': voltage,
-                'Current': current,
-                'MaxPower': max_power
-            }
+                plug = {
+                    'PlugId': make_plug_id(refill_point_id, conn_idx),
+                    'ChargerId': site_id,
+                    'RefillPointId': refill_point_id,
+                    'PlugDesign': plug_design,
+                    'Voltage': voltage,
+                    'Current': current,
+                    'MaxPower': max_power
+                }
 
-            data['plugs'].append(plug)
+                data['plugs'].append(plug)
 
     data['operators'].sort(key=lambda r: (r['CountryIso'], r['OperatorAbb']))
     data['chargers'].sort(key=lambda r: r['ChargerId'])
@@ -606,48 +614,52 @@ def parse_datex_json(datexInMemory, default_country):
             })
 
             connectors = as_list(refill_point.get('connector'))
-            connector = connectors[0] if connectors else None
-            if connector is None:
+            if not connectors:
                 logError(data, site_id, f'Connector is missing on RefillPoint {refill_id}')
                 continue
 
-            plug_design = json_text(connector.get('connectorType'))
-            if plug_design is None:
-                logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_id}')
-                continue
+            for conn_idx, connector in enumerate(connectors, start=1):
+                if not isinstance(connector, dict):
+                    logError(data, site_id, f'Connector is missing on RefillPoint {refill_id}')
+                    continue
 
-            voltage_text = json_text(connector.get('voltage'))
-            current_text = json_text(connector.get('maximumCurrent'))
-            max_power_text = json_text(connector.get('maxPowerAtSocket'))
+                plug_design = json_text(connector.get('connectorType'))
+                if plug_design is None:
+                    logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_id}')
+                    continue
 
-            # Defaults match db_schema.sql when a publisher omits electrical fields
-            if voltage_text is None:
-                logError(data, site_id, f'Voltage is missing on RefillPoint {refill_id}')
-                voltage = 400
-            else:
-                voltage = int(float(voltage_text))
+                voltage_text = json_text(connector.get('voltage'))
+                current_text = json_text(connector.get('maximumCurrent'))
+                max_power_text = json_text(connector.get('maxPowerAtSocket'))
 
-            if current_text is None:
-                logError(data, site_id, f'Current is missing on RefillPoint {refill_id}')
-                current = 16
-            else:
-                current = int(float(current_text))
+                # Defaults match db_schema.sql when a publisher omits electrical fields
+                if voltage_text is None:
+                    logError(data, site_id, f'Voltage is missing on RefillPoint {refill_id}')
+                    voltage = 400
+                else:
+                    voltage = int(float(voltage_text))
 
-            if max_power_text is None:
-                logError(data, site_id, f'MaxPower is missing on RefillPoint {refill_id}')
-                max_power = 11000
-            else:
-                max_power = int(float(max_power_text))
+                if current_text is None:
+                    logError(data, site_id, f'Current is missing on RefillPoint {refill_id}')
+                    current = 16
+                else:
+                    current = int(float(current_text))
 
-            data['plugs'].append({
-                'PlugId': refill_point_id,
-                'ChargerId': site_id,
-                'RefillPointId': refill_point_id,
-                'PlugDesign': plug_design,
-                'Voltage': voltage,
-                'Current': current,
-                'MaxPower': max_power
-            })
+                if max_power_text is None:
+                    logError(data, site_id, f'MaxPower is missing on RefillPoint {refill_id}')
+                    max_power = 11000
+                else:
+                    max_power = int(float(max_power_text))
+
+                data['plugs'].append({
+                    'PlugId': make_plug_id(refill_point_id, conn_idx),
+                    'ChargerId': site_id,
+                    'RefillPointId': refill_point_id,
+                    'PlugDesign': plug_design,
+                    'Voltage': voltage,
+                    'Current': current,
+                    'MaxPower': max_power
+                })
 
     data['operators'].sort(key=lambda r: (r['CountryIso'], r['OperatorAbb']))
     data['chargers'].sort(key=lambda r: r['ChargerId'])
@@ -973,17 +985,28 @@ def generate_output_csvs(conn, country):
         ''', conn, params=params)
         query.to_csv(output_csv_path(country, 'Market_ShareAgg_Analysis'), sep=",", index=None, mode="w")
 
-    # Output installed power per Operator as CSV
+    # Output installed power per Operator as CSV (aggregated per RefillPoint to avoid double-counting shared bays)
     query = pd.read_sql_query('''
-        select o.OperatorAbb, o.OperatorName, sum(p.MaxPower)/1000 'Total Power (kW)'
-        from Plugs p
-        join Chargers c on c.ChargerId = p.ChargerId
+        with refillPointPower as (
+            select
+                rp.ChargerId,
+                rp.RefillPointId,
+                coalesce(rp.MaxPower, max(p.MaxPower)) as EffectivePower
+            from RefillPoints rp
+            left join Plugs p on p.RefillPointId = rp.RefillPointId
+                and p.ChargerId = rp.ChargerId
+            group by rp.ChargerId, rp.RefillPointId
+            having EffectivePower is not null
+        )
+        select o.OperatorAbb, o.OperatorName, sum(rpp.EffectivePower)/1000 'Total Power (kW)'
+        from refillPointPower rpp
+        join Chargers c on c.ChargerId = rpp.ChargerId
         join Operators o on o.OperatorAbb = c.OperatorAbb
             and o.CountryIso = c.CountryIso
         where c.CountryIso = :country
             and c.Active = 'Yay'
         group by o.OperatorAbb, o.OperatorName
-        order by sum(p.MaxPower) desc;
+        order by sum(rpp.EffectivePower) desc;
     ''', conn, params=params)
     query.to_csv(output_csv_path(country, 'Market_PowerShare_Analysis'), sep=",", index=None, mode="w")
 
@@ -991,10 +1014,21 @@ def generate_output_csvs(conn, country):
     if country == 'PT':
         query = pd.read_sql_query('''
             with
+            refillPointPower as (
+                select
+                    rp.ChargerId,
+                    rp.RefillPointId,
+                    coalesce(rp.MaxPower, max(p.MaxPower)) as EffectivePower
+                from RefillPoints rp
+                left join Plugs p on p.RefillPointId = rp.RefillPointId
+                    and p.ChargerId = rp.ChargerId
+                group by rp.ChargerId, rp.RefillPointId
+                having EffectivePower is not null
+            ),
             galpGroupData as (
-                select 'GRG' OperatorAbb, 'Grupo Galp (GLP+GLG+MLT)' OperatorName, sum(p.MaxPower)/1000 total
-                from Plugs p
-                join Chargers c on c.ChargerId = p.ChargerId
+                select 'GRG' OperatorAbb, 'Grupo Galp (GLP+GLG+MLT)' OperatorName, sum(rpp.EffectivePower)/1000 total
+                from refillPointPower rpp
+                join Chargers c on c.ChargerId = rpp.ChargerId
                 join Operators o on o.OperatorAbb = c.OperatorAbb
                     and o.CountryIso = c.CountryIso
                 where o.OperatorAbb in ('GLP', 'GLG', 'MLT')
@@ -1002,9 +1036,9 @@ def generate_output_csvs(conn, country):
                     and c.Active = 'Yay'
             ),
             allDataExpectGalp as (
-                select o.OperatorAbb, o.OperatorName, sum(p.MaxPower)/1000 total
-                from Plugs p
-                join Chargers c on c.ChargerId = p.ChargerId
+                select o.OperatorAbb, o.OperatorName, sum(rpp.EffectivePower)/1000 total
+                from refillPointPower rpp
+                join Chargers c on c.ChargerId = rpp.ChargerId
                 join Operators o on o.OperatorAbb = c.OperatorAbb
                     and o.CountryIso = c.CountryIso
                 where o.OperatorAbb not in ('GLP', 'GLG', 'MLT')
