@@ -813,26 +813,25 @@ def main():
         new_hash = content_hash(content)
 
         if last_hash is not None and new_hash == last_hash:
-            print(f'{country}: unchanged ({new_hash[:12]}…), skip')
-            continue
+            print(f'{country}: unchanged ({new_hash[:12]}…), skip ingest')
+        else:
+            print(f'{country}: changed, updating Countries and ingesting')
+            save_static_gz(source_name, content)
+            update_country_ingest_meta(conn, country, new_hash)
+            any_change = True
 
-        print(f'{country}: changed, updating Countries and ingesting')
-        save_static_gz(source_name, content)
-        update_country_ingest_meta(conn, country, new_hash)
-        any_change = True
+            if datex_format.upper() != 'XML':
+                print(f'{country}: DatexFormat={datex_format} not implemented yet ({source_name})')
+            else:
+                datex = content.decode('utf-8-sig')
+                data = parse_datex(datex, country)
+                insert_operators(conn, data)
+                insert_or_update_chargers(conn, data)
+                tmp_chargers_deltas(conn, data, country)
+                insert_plugs(conn, data)
+                insert_errors(conn, data)
+                generate_output_csvs(conn, country)
 
-        if datex_format.upper() != 'XML':
-            print(f'{country}: DatexFormat={datex_format} not implemented yet ({source_name})')
-            continue
-
-        datex = content.decode('utf-8-sig')
-        data = parse_datex(datex, country)
-        insert_operators(conn, data)
-        insert_or_update_chargers(conn, data)
-        tmp_chargers_deltas(conn, data, country)
-        insert_plugs(conn, data)
-        insert_errors(conn, data)
-        generate_output_csvs(conn, country)
         generate_charts(conn, country)
 
     if any_change:
