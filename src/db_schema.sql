@@ -19,30 +19,45 @@ create table Operators (
 );
 
 create table Chargers (
-    ChargerId varchar(36) primary key,
+    ChargerId varchar(64) primary key,
     CountryIso char(2) not null,
     OperatorAbb char(3) not null,
     City varchar(100) not null,
     InsertedDate date not null,
-    Status varchar(20) not null default 'Present',
+    Active varchar(20) not null default 'Present',
     Lat float not null,
     Lon float not null,
     foreign key (CountryIso, OperatorAbb) references Operators(CountryIso, OperatorAbb)
 );
 
+create table RefillPoints (
+    RefillPointId varchar(64) not null,
+    ChargerId varchar(64) not null,
+    MaxPower integer null,                -- Watts from DATEX maximumDeliveryAmount when present
+    primary key (RefillPointId, ChargerId),
+    foreign key (ChargerId) references Chargers(ChargerId)
+);
+
+create index idx_RefillPoints_ChargerId on RefillPoints (ChargerId);
+
 create table Plugs (
-    PlugId varchar(36) not null,
-    ChargerId varchar(36) not null,
+    PlugId varchar(64) not null,
+    ChargerId varchar(64) not null,
+    RefillPointId varchar(64) not null,
     PlugDesign varchar(30) not null,
     Voltage integer default 400 not null,
     Current integer default 16 not null,
     MaxPower integer default 11000 not null,
     primary key (PlugId, ChargerId),
-    foreign key(ChargerId) references Chargers(ChargerId)
+    foreign key (ChargerId) references Chargers(ChargerId),
+    foreign key (RefillPointId, ChargerId) references RefillPoints(RefillPointId, ChargerId)
 );
 
+create index idx_Plugs_ChargerId on Plugs (ChargerId);
+create index idx_Plugs_RefillPoint on Plugs (RefillPointId, ChargerId);
+
 create table TempChargers (
-    ChargerId varchar(36) primary key
+    ChargerId varchar(64) primary key
 );
 
 create table Distritos (
@@ -59,7 +74,7 @@ create table Concelhos (
 );
 
 create table ParseErrors (
-    ChargerId varchar(36) not null,
+    ChargerId varchar(64) not null,
     Error varchar(250) not null,
     LoggedDate date not null,
     primary key (ChargerId, Error)

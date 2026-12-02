@@ -39,6 +39,29 @@ def element_text(elem):
     text = elem.text.strip()
     return text if text else None
 
+def normalize_refill_point_id(external_id, raw_id):
+    if external_id is not None:
+        ext = str(external_id).strip()
+        if ext:
+            return ext
+    if raw_id is None:
+        return None
+    raw = str(raw_id).strip()
+    if not raw:
+        return None
+    # Preserve IDs that already use '*' (e.g. FI*911*<uuid>) instead of rewriting hyphens
+    if '*' not in raw and '-' in raw:
+        return raw.replace('-', '*')
+    return raw
+
+def parse_max_power_watts(value_text):
+    if value_text is None:
+        return None
+    try:
+        return int(round(float(value_text)))
+    except (ValueError, TypeError):
+        return None
+
 def extract_city(site, ns):
     city = element_text(site.find('.//ns2:city/ns:values/ns:value', ns))
     if city is not None:
@@ -222,6 +245,7 @@ def parse_datex(datexInMemory, default_country):
     data = {
         'operators': [],
         'chargers': [],
+        'refill_points': [],
         'plugs': [],
         'errors': []
     }
@@ -308,33 +332,43 @@ def parse_datex(datexInMemory, default_country):
         data['chargers'].append(charger)
 
 
-        # Connectors / Plugs
+        # RefillPoints & Connectors / Plugs
         for refill_point in site.findall('.//ns6:refillPoint', ns):
-            plug_element = refill_point.find('.//ns4:externalIdentifier', ns)
-            if plug_element is not None:
-                plug_id = plug_element.text.strip()
-            else:
-                # The refillPoint ID might have either an asterisk (*) as separator or a hyphen (-)
-                refillId = refill_point.get('id').strip()
-                if '-' in refillId:
-                    plug_id = refillId.replace('-', '*')
-                else:
-                    plug_id = refillId
+            external_id = element_text(refill_point.find('./ns4:externalIdentifier', ns))
+            if external_id is None:
+                external_id = element_text(refill_point.find('.//ns4:externalIdentifier', ns))
+            refill_id = refill_point.get('id').strip() if refill_point.get('id') else None
+            refill_point_id = normalize_refill_point_id(external_id, refill_id)
+            if refill_point_id is None:
+                logError(data, site_id, 'RefillPoint id is missing')
+                continue
+
+            max_delivery_text = element_text(refill_point.find('./ns6:maximumDeliveryAmount', ns))
+            if max_delivery_text is None:
+                max_delivery_text = element_text(refill_point.find('.//ns6:maximumDeliveryAmount', ns))
+            rp_max_power = parse_max_power_watts(max_delivery_text)
+            if max_delivery_text is not None and rp_max_power is None:
+                logError(data, site_id, f'Invalid maximumDeliveryAmount on RefillPoint {refill_id or refill_point_id}')
+
+            data['refill_points'].append({
+                'RefillPointId': refill_point_id,
+                'ChargerId': site_id,
+                'MaxPower': rp_max_power
+            })
 
             connector = refill_point.find('.//ns6:connector', ns)
             if connector is None:
-                logError(data, site_id, f'Connector is missing on RefillPoint {refill_point.get('id')}')
+                logError(data, site_id, f'Connector is missing on RefillPoint {refill_id}')
                 continue
 
             plug_design = element_text(connector.find('.//ns6:connectorType', ns))
             if plug_design is None:
-                logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_point.get("id")}')
+                logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_id}')
                 continue
 
             voltage_text = element_text(connector.find('.//ns6:voltage', ns))
             current_text = element_text(connector.find('.//ns6:maximumCurrent', ns))
             max_power_text = element_text(connector.find('.//ns6:maxPowerAtSocket', ns))
-            refill_id = refill_point.get('id')
 
             # Defaults match db_schema.sql when ES (or others) omit electrical fields
             if voltage_text is None:
@@ -356,8 +390,9 @@ def parse_datex(datexInMemory, default_country):
                 max_power = int(float(max_power_text))
 
             plug = {
-                'PlugId': plug_id,
+                'PlugId': refill_point_id,
                 'ChargerId': site_id,
+                'RefillPointId': refill_point_id,
                 'PlugDesign': plug_design,
                 'Voltage': voltage,
                 'Current': current,
@@ -368,6 +403,7 @@ def parse_datex(datexInMemory, default_country):
 
     data['operators'].sort(key=lambda r: (r['CountryIso'], r['OperatorAbb']))
     data['chargers'].sort(key=lambda r: r['ChargerId'])
+    data['refill_points'].sort(key=lambda r: (r['ChargerId'], r['RefillPointId']))
     data['plugs'].sort(key=lambda r: (r['ChargerId'], r['PlugId']))
     data['errors'].sort(key=lambda r: (r['ChargerId'], r['Error']))
 
@@ -440,6 +476,7 @@ def parse_datex_json(datexInMemory, default_country):
     data = {
         'operators': [],
         'chargers': [],
+        'refill_points': [],
         'plugs': [],
         'errors': []
     }
@@ -548,12 +585,25 @@ def parse_datex_json(datexInMemory, default_country):
 
         data['chargers'].append(charger)
 
-        # Connectors / Plugs
+        # RefillPoints & Connectors / Plugs
         for refill_point in refill_points:
             refill_id = json_text(refill_point.get('idG'))
-            plug_id = json_text(refill_point.get('externalIdentifier'))
-            if plug_id is None:
-                plug_id = refill_id.replace('-', '*') if refill_id and '*' not in refill_id else refill_id
+            external_id = json_text(refill_point.get('externalIdentifier'))
+            refill_point_id = normalize_refill_point_id(external_id, refill_id)
+            if refill_point_id is None:
+                logError(data, site_id, 'RefillPoint id is missing')
+                continue
+
+            max_delivery_text = json_text(refill_point.get('maximumDeliveryAmount'))
+            rp_max_power = parse_max_power_watts(max_delivery_text)
+            if max_delivery_text is not None and rp_max_power is None:
+                logError(data, site_id, f'Invalid maximumDeliveryAmount on RefillPoint {refill_id or refill_point_id}')
+
+            data['refill_points'].append({
+                'RefillPointId': refill_point_id,
+                'ChargerId': site_id,
+                'MaxPower': rp_max_power
+            })
 
             connectors = as_list(refill_point.get('connector'))
             connector = connectors[0] if connectors else None
@@ -590,8 +640,9 @@ def parse_datex_json(datexInMemory, default_country):
                 max_power = int(float(max_power_text))
 
             data['plugs'].append({
-                'PlugId': plug_id,
+                'PlugId': refill_point_id,
                 'ChargerId': site_id,
+                'RefillPointId': refill_point_id,
                 'PlugDesign': plug_design,
                 'Voltage': voltage,
                 'Current': current,
@@ -600,6 +651,7 @@ def parse_datex_json(datexInMemory, default_country):
 
     data['operators'].sort(key=lambda r: (r['CountryIso'], r['OperatorAbb']))
     data['chargers'].sort(key=lambda r: r['ChargerId'])
+    data['refill_points'].sort(key=lambda r: (r['ChargerId'], r['RefillPointId']))
     data['plugs'].sort(key=lambda r: (r['ChargerId'], r['PlugId']))
     data['errors'].sort(key=lambda r: (r['ChargerId'], r['Error']))
 
@@ -650,13 +702,13 @@ def insert_errors(conn, data):
     conn.commit()
 
 # Insert temp chargers (only IDs)
-def tmp_chargers_deltas(conn, data, country):
+def tmp_chargers_deltas(conn, data, country, commit=True):
     cursor = conn.cursor()
 
     cursor.execute('drop table if exists TempChargers')
     cursor.execute('''
-        create table TempChargers (
-            ChargerId varchar(36) primary key
+        create temp table TempChargers (
+            ChargerId varchar(64) primary key
         );
     ''')
 
@@ -726,14 +778,21 @@ def tmp_chargers_deltas(conn, data, country):
             );
     ''', (country,))
 
+    # Delete child Plugs before parent RefillPoints to satisfy FK constraint
     cursor.execute('''
         delete from Plugs
         where ChargerId in (select ChargerId from TempChargers);
     ''')
 
+    cursor.execute('''
+        delete from RefillPoints
+        where ChargerId in (select ChargerId from TempChargers);
+    ''')
+
     cursor.execute('drop table TempChargers')
 
-    conn.commit()
+    if commit:
+        conn.commit()
 
 # Insert or update chargers
 def insert_or_update_chargers(conn, data):
@@ -778,17 +837,36 @@ def insert_or_update_chargers(conn, data):
 
                 conn.commit()
 
-# Insert plugs
-def insert_plugs(conn, data):
+# Insert refill points
+def insert_refill_points(conn, data, commit=True):
     cursor = conn.cursor()
 
-    # Inserir plugs
+    for refill_point in data['refill_points']:
+        cursor.execute('''
+            insert into RefillPoints (RefillPointId, ChargerId, MaxPower)
+            values (?, ?, ?)
+            on conflict (RefillPointId, ChargerId) do update
+            set MaxPower = excluded.MaxPower;
+        ''', (
+            refill_point['RefillPointId'],
+            refill_point['ChargerId'],
+            refill_point['MaxPower']
+        ))
+
+    if commit:
+        conn.commit()
+
+# Insert plugs
+def insert_plugs(conn, data, commit=True):
+    cursor = conn.cursor()
+
     for plug in data['plugs']:
         cursor.execute('''
-            insert or ignore into Plugs (ChargerId, PlugId, PlugDesign, Voltage, Current, MaxPower)
-            values (?, ?, ?, ?, ?, ?);
+            insert or ignore into Plugs (ChargerId, RefillPointId, PlugId, PlugDesign, Voltage, Current, MaxPower)
+            values (?, ?, ?, ?, ?, ?, ?);
         ''', (
             plug['ChargerId'],
+            plug['RefillPointId'],
             plug['PlugId'],
             plug['PlugDesign'],
             plug['Voltage'],
@@ -796,7 +874,8 @@ def insert_plugs(conn, data):
             plug['MaxPower']
         ))
 
-    conn.commit()
+    if commit:
+        conn.commit()
 
 # Generate CSVs
 def generate_output_csvs(conn, country):
@@ -1082,8 +1161,9 @@ def main():
                 data = parse_static(content, datex_format, country)
                 insert_operators(conn, data)
                 insert_or_update_chargers(conn, data)
-                tmp_chargers_deltas(conn, data, country)
-                insert_plugs(conn, data)
+                tmp_chargers_deltas(conn, data, country, commit=False)
+                insert_refill_points(conn, data, commit=False)
+                insert_plugs(conn, data, commit=True)
                 insert_errors(conn, data)
                 generate_output_csvs(conn, country)
 
@@ -1093,6 +1173,7 @@ def main():
 
             generate_charts(conn, country)
         except Exception as error:
+            conn.rollback()
             print(f'{country}: failed, continuing with next country — {error}')
             continue
 
