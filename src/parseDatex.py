@@ -700,10 +700,26 @@ def insert_operators(conn, data):
 
     conn.commit()
 
-def insert_errors(conn, data):
+def insert_errors(conn, data, country):
     cursor = conn.cursor()
 
+    cursor.execute('drop table if exists TempParseErrors')
+    cursor.execute('''
+        create temp table TempParseErrors (
+            ChargerId varchar(64) not null,
+            Error varchar(250) not null,
+            primary key (ChargerId, Error)
+        );
+    ''')
+
     for error in data['errors']:
+        cursor.execute('''
+            insert or ignore into TempParseErrors (ChargerId, Error)
+            values (?, ?);
+        ''', (
+            error['ChargerId'],
+            error['Error']
+        ))
         cursor.execute('''
             insert or ignore into ParseErrors (ChargerId, Error, LoggedDate)
             values (?, ?, ?);
@@ -713,7 +729,24 @@ def insert_errors(conn, data):
             error['LoggedDate']
         ))
 
+    # Prune resolved errors for this country only; still-active rows keep their original LoggedDate
+    cursor.execute('''
+        delete from ParseErrors
+        where ChargerId in (
+            select ChargerId
+            from Chargers
+            where CountryIso = ?
+        )
+        and not exists (
+            select 1
+            from TempParseErrors t
+            where t.ChargerId = ParseErrors.ChargerId
+              and t.Error = ParseErrors.Error
+        );
+    ''', (country,))
+
     conn.commit()
+    cursor.execute('drop table TempParseErrors')
 
 # Insert temp chargers (only IDs)
 def tmp_chargers_deltas(conn, data, country, commit=True):
@@ -1200,7 +1233,7 @@ def main():
                 tmp_chargers_deltas(conn, data, country, commit=False)
                 insert_refill_points(conn, data, commit=False)
                 insert_plugs(conn, data, commit=True)
-                insert_errors(conn, data)
+                insert_errors(conn, data, country)
                 generate_output_csvs(conn, country)
 
                 # Only remember the hash after a successful ingest, so a failed parse is retried next run
