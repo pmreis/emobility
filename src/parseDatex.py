@@ -1,4 +1,5 @@
 import hashlib
+import json
 import sqlite3
 import time
 import xml.etree.ElementTree as et
@@ -373,6 +374,247 @@ def parse_datex(datexInMemory, default_country):
     return data
 
 
+def as_list(value):
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
+
+def json_text(value):
+    # DATEX II JSON multilingual string: {"values": [{"lang": "fi", "value": "..."}]}
+    if isinstance(value, dict):
+        for item in as_list(value.get('values')):
+            text = json_text(item.get('value') if isinstance(item, dict) else item)
+            if text is not None:
+                return text
+        if 'value' in value:
+            return json_text(value['value'])
+        return None
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text if text else None
+
+def json_extract_city(site):
+    address = (site.get('locationReference') or {}).get('locxFacilityLocation', {}).get('address') or {}
+    city = json_text(address.get('city'))
+    if city is not None:
+        return city
+
+    # ES-style: municipality embedded in addressLine text
+    prefix = 'Municipio:'
+    for address_line in as_list(address.get('addressLine')):
+        text = json_text(address_line.get('text')) if isinstance(address_line, dict) else None
+        if text is not None and text.startswith(prefix):
+            city = text[len(prefix):].strip()
+            if city:
+                return city
+    return None
+
+def json_extract_coordinates(site):
+    candidates = [(site.get('locationReference') or {})] + [
+        e for e in as_list(site.get('entrance')) if isinstance(e, dict)
+    ]
+    for candidate in candidates:
+        coords = (
+            (candidate.get('locPointLocation') or {})
+            .get('pointByCoordinates', {})
+            .get('pointCoordinates')
+        )
+        if coords and coords.get('latitude') is not None and coords.get('longitude') is not None:
+            return float(coords['latitude']), float(coords['longitude'])
+    return None, None
+
+def json_operator_abb_from_org_id(org_id):
+    # FI style ORG*FI*911*hash -> 911; ES style ES*CEP -> CEP
+    if not org_id or '*' not in org_id:
+        return None
+    parts = org_id.split('*')
+    if parts[0] == 'ORG' and len(parts) >= 3:
+        return parts[2][:3]
+    return org_id.split('*', 1)[1][:3]
+
+# Parse Datex II JSON in memory; same data structure as parse_datex
+def parse_datex_json(datexInMemory, default_country):
+    root = json.loads(datexInMemory)
+
+    data = {
+        'operators': [],
+        'chargers': [],
+        'plugs': [],
+        'errors': []
+    }
+
+    insertedDate = dt.today().strftime('%Y-%m-%d')
+
+    sites = []
+    for payload in as_list(root.get('payload')):
+        publication = payload.get('egiEnergyInfrastructureTablePublication') or {}
+        for table in as_list(publication.get('energyInfrastructureTable')):
+            sites.extend(as_list(table.get('energyInfrastructureSite')))
+
+    seen_site_ids = set()
+
+    for site in sites:
+        site_id = site.get('idG')
+        if not site_id:
+            print('JSON site without idG skipped')
+            continue
+        # The XML rule (strip text before the first dash) would reduce FI ids like
+        # FI*911*<uuid> to the UUID tail, so it only applies to non '*' ids.
+        if '*' not in site_id and site_id.count('-') >= 2:
+            site_id = site_id.split('-', 1)[1]
+
+        if site_id in seen_site_ids:
+            logError(data, site_id, 'Duplicate site id in source')
+            continue
+        seen_site_ids.add(site_id)
+
+        # Charger Location
+        city = noneToStrNull(json_extract_city(site))
+        if city == "Null":
+            logError(data, site_id, 'City is missing')
+
+        address = (site.get('locationReference') or {}).get('locxFacilityLocation', {}).get('address') or {}
+        country = json_text(address.get('countryCode'))
+        if country is None:
+            logError(data, site_id, 'Country is missing')
+            country = default_country
+
+        latitude, longitude = json_extract_coordinates(site)
+        if latitude is None or longitude is None:
+            # Chargers.Lat/Lon are not null; XML parser would abort here
+            logError(data, site_id, 'Coordinates are missing')
+            continue
+
+        stations = as_list(site.get('energyInfrastructureStation'))
+        refill_points = []
+        for station in stations:
+            for refill_point in as_list(station.get('refillPoint')):
+                refill_points.append(refill_point.get('egiElectricChargingPoint', refill_point))
+
+        # Operator
+        operator_elem = (site.get('operator') or {}).get('facOrganisationSpecification')
+        operator_abb = None
+
+        if operator_elem is not None:
+            operator_abb = json_operator_abb_from_org_id(operator_elem.get('idG'))
+
+        if operator_abb is None:
+            external_id = json_text(refill_points[0].get('externalIdentifier')) if refill_points else None
+            if external_id and '*' in external_id:
+                operator_abb = external_id.split('*')[1][:3]
+            else:
+                refill_id = (json_text(refill_points[0].get('idG')) or '') if refill_points else ''
+                if '-' in refill_id:
+                    operator_abb = refill_id.split('-')[1][:3]
+                elif '*' in refill_id:
+                    operator_abb = refill_id.split('*')[1][:3]
+
+        if operator_abb is None:
+            logError(data, site_id, 'Operator abbreviation is missing')
+            operator_abb = 'Null'
+
+        if operator_elem is not None:
+            other_abb = json_text(operator_elem.get('nationalOrganisationNumber'))
+            operator_name = json_text(operator_elem.get('name'))
+            tin = json_text(operator_elem.get('vatIdentificationNumber'))
+            phone = json_text(operator_elem.get('telephoneNumber'))
+
+            operator = {
+                'OperatorAbb': operator_abb,
+                'OperatorOtherAbb': other_abb if other_abb is not None else '',
+                'OperatorName': operator_name if operator_name is not None else '',
+                'CountryIso': country,
+                'Tin': tin.replace(' ', '') if tin is not None else '',
+                'Phone': phone.replace(' ', '') if phone is not None else ''
+            }
+
+            data['operators'].append(operator)
+        else:
+            logError(data, site_id, 'OPC is missing')
+
+        # Charger Block
+        charger = {
+            'ChargerId': site_id,
+            'CountryIso': country,
+            'OperatorAbb': operator_abb,
+            'City': city,
+            'InsertedDate': insertedDate,
+            'Lat': latitude,
+            'Lon': longitude
+        }
+
+        charger['Data'] = f'{charger['ChargerId']}{charger['CountryIso']}{charger['OperatorAbb']}{charger['City']}{charger['Lat']}{charger['Lon']}'
+
+        data['chargers'].append(charger)
+
+        # Connectors / Plugs
+        for refill_point in refill_points:
+            refill_id = json_text(refill_point.get('idG'))
+            plug_id = json_text(refill_point.get('externalIdentifier'))
+            if plug_id is None:
+                plug_id = refill_id.replace('-', '*') if refill_id and '*' not in refill_id else refill_id
+
+            connectors = as_list(refill_point.get('connector'))
+            connector = connectors[0] if connectors else None
+            if connector is None:
+                logError(data, site_id, f'Connector is missing on RefillPoint {refill_id}')
+                continue
+
+            plug_design = json_text(connector.get('connectorType'))
+            if plug_design is None:
+                logError(data, site_id, f'ConnectorType is missing on RefillPoint {refill_id}')
+                continue
+
+            voltage_text = json_text(connector.get('voltage'))
+            current_text = json_text(connector.get('maximumCurrent'))
+            max_power_text = json_text(connector.get('maxPowerAtSocket'))
+
+            # Defaults match db_schema.sql when a publisher omits electrical fields
+            if voltage_text is None:
+                logError(data, site_id, f'Voltage is missing on RefillPoint {refill_id}')
+                voltage = 400
+            else:
+                voltage = int(float(voltage_text))
+
+            if current_text is None:
+                logError(data, site_id, f'Current is missing on RefillPoint {refill_id}')
+                current = 16
+            else:
+                current = int(float(current_text))
+
+            if max_power_text is None:
+                logError(data, site_id, f'MaxPower is missing on RefillPoint {refill_id}')
+                max_power = 11000
+            else:
+                max_power = int(float(max_power_text))
+
+            data['plugs'].append({
+                'PlugId': plug_id,
+                'ChargerId': site_id,
+                'PlugDesign': plug_design,
+                'Voltage': voltage,
+                'Current': current,
+                'MaxPower': max_power
+            })
+
+    data['operators'].sort(key=lambda r: (r['CountryIso'], r['OperatorAbb']))
+    data['chargers'].sort(key=lambda r: r['ChargerId'])
+    data['plugs'].sort(key=lambda r: (r['ChargerId'], r['PlugId']))
+    data['errors'].sort(key=lambda r: (r['ChargerId'], r['Error']))
+
+    return data
+
+def parse_static(content, datex_format, country):
+    text = content.decode('utf-8-sig')
+    fmt = datex_format.upper()
+    if fmt == 'XML':
+        return parse_datex(text, country)
+    if fmt == 'JSON':
+        return parse_datex_json(text, country)
+    raise ValueError(f'Unsupported DatexFormat {datex_format}')
+
+
 # Insert operators
 def insert_operators(conn, data):
     cursor = conn.cursor()
@@ -411,6 +653,7 @@ def insert_errors(conn, data):
 def tmp_chargers_deltas(conn, data, country):
     cursor = conn.cursor()
 
+    cursor.execute('drop table if exists TempChargers')
     cursor.execute('''
         create table TempChargers (
             ChargerId varchar(36) primary key
@@ -835,20 +1078,18 @@ def main():
             else:
                 print(f'{country}: changed, updating Countries and ingesting')
                 save_static_gz(source_name, content)
+
+                data = parse_static(content, datex_format, country)
+                insert_operators(conn, data)
+                insert_or_update_chargers(conn, data)
+                tmp_chargers_deltas(conn, data, country)
+                insert_plugs(conn, data)
+                insert_errors(conn, data)
+                generate_output_csvs(conn, country)
+
+                # Only remember the hash after a successful ingest, so a failed parse is retried next run
                 update_country_ingest_meta(conn, country, new_hash)
                 any_change = True
-
-                if datex_format.upper() != 'XML':
-                    print(f'{country}: DatexFormat={datex_format} not implemented yet ({source_name})')
-                else:
-                    datex = content.decode('utf-8-sig')
-                    data = parse_datex(datex, country)
-                    insert_operators(conn, data)
-                    insert_or_update_chargers(conn, data)
-                    tmp_chargers_deltas(conn, data, country)
-                    insert_plugs(conn, data)
-                    insert_errors(conn, data)
-                    generate_output_csvs(conn, country)
 
             generate_charts(conn, country)
         except Exception as error:
