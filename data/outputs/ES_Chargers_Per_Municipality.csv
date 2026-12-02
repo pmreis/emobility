@@ -4,12 +4,12 @@ Barcelona,585
 Sevilla,209
 Palma,173
 València,168
-Murcia,127
+Murcia,128
 Zaragoza,126
 Málaga,119
 Alacant/Alicante,90
 "Palmas de Gran Canaria, Las",84
-Valladolid,80
+Valladolid,81
 Vitoria-Gasteiz,80
 Granada,78
 Gijón,77
@@ -20,8 +20,8 @@ Córdoba,65
 Alcobendas,56
 Pozuelo de Alarcón,55
 Tarragona,52
+Calvià,51
 Donostia/San Sebastián,51
-Calvià,50
 Santiago de Compostela,50
 Vigo,50
 Burgos,48
@@ -31,10 +31,10 @@ Marratxí,45
 Antequera,43
 "Hospitalet de Llobregat, L'",43
 Marbella,43
+Albacete,42
 Lleida,42
 Santa Cruz de Tenerife,42
 Santander,42
-Albacete,41
 Castelló de la Plana/Castellón de la Plana,41
 Guadalajara,41
 León,41
@@ -45,9 +45,9 @@ Logroño,40
 Sabadell,40
 Zamora,40
 Mataró,39
+Orihuela,39
 Terrassa,39
 Alcalá de Henares,38
-Orihuela,38
 Almería,37
 Bilbao,37
 Alcorcón,36
@@ -58,9 +58,9 @@ Huelva,34
 Puerto del Rosario,34
 Fuenlabrada,33
 Getafe,33
+Girona,33
 Mogán,33
 Avilés,32
-Girona,32
 Benidorm,31
 Vilafranca del Penedès,31
 Badajoz,30
@@ -71,27 +71,27 @@ Puerto de la Cruz,29
 Siero,29
 Torrejón de Ardoz,29
 Móstoles,28
+Sant Cugat del Vallès,28
 Ávila,28
 Alcoi/Alcoy,27
 Leganés,27
 Lorca,27
-Sant Cugat del Vallès,27
 Adeje,26
 Boadilla del Monte,26
 Chiclana de la Frontera,26
 Inca,26
 Ciudad Real,25
+Segovia,25
 Vélez-Málaga,25
 Cádiz,24
 Figueres,24
 Finestrat,24
 San Sebastián de los Reyes,24
 Sant Lluís,24
-Segovia,24
 "Rozas de Madrid, Las",23
+Cáceres,22
 Tudela,22
 Ciutadella de Menorca,21
-Cáceres,21
 Palencia,21
 San Cristóbal de La Laguna,21
 Telde,21
@@ -100,6 +100,7 @@ Torrent,21
 Derio,20
 "Ejido, El",20
 Galapagar,20
+Gandia,20
 Reus,20
 Vic,20
 Alfafar,19
@@ -107,7 +108,6 @@ Algeciras,19
 Arona,19
 Barakaldo,19
 Cullera,19
-Gandia,19
 Martorell,19
 Mollet del Vallès,19
 Oropesa,19
@@ -235,12 +235,14 @@ Petrés,10
 "Roca del Vallès, La",10
 Ronda,10
 Roquetas de Mar,10
+San Fernando,10
 San Lorenzo de El Escorial,10
 San Vicente de la Barquera,10
 Tomelloso,10
 Xirivella,10
 Alcázar de San Juan,9
 Alp,9
+Armilla,9
 Arrigorriaga,9
 Banyoles,9
 Benavente,9
@@ -261,7 +263,7 @@ Monachil,9
 Naut Aran,9
 Ontinyent,9
 Rota,9
-San Fernando,9
+San Cibrao das Viñas,9
 San Pedro del Pinatar,9
 Santa María del Camí,9
 Valdemoro,9
@@ -306,7 +308,6 @@ Ponferrada,8
 Puigcerdà,8
 Roses,8
 Salou,8
-San Cibrao das Viñas,8
 San Fernando de Henares,8
 San Juan de Aznalfarache,8
 Tafalla,8
@@ -318,7 +319,6 @@ Albinyana,7
 Alboraia/Alboraya,7
 Alcantarilla,7
 Aranguren,7
-Armilla,7
 Artà,7
 Bellver de Cerdanya,7
 Benicàssim/Benicasim,7
@@ -334,7 +334,6 @@ Carmona,7
 Colunga,7
 Coín,7
 Cubelles,7
-Cànoves i Samalús,7
 Daimiel,7
 Estella-Lizarra,7
 Formentera del Segura,7
@@ -401,6 +400,7 @@ Cartaya,6
 Castalla,6
 Ciudad Rodrigo,6
 Cogollos de la Vega,6
+Cànoves i Samalús,6
 Erriberagoitia/Ribera Alta,6
 Erro,6
 Flix,6
@@ -777,6 +777,7 @@ Medio Cudeyo,3
 Mengíbar,3
 Mieres,3
 Minas de Riotinto,3
+Moià,3
 Molina de Segura,3
 Molinaseca,3
 Mollerussa,3
@@ -1079,7 +1080,6 @@ Miranda del Castañar,2
 Moaña,2
 Moclinejo,2
 Mogarraz,2
-Moià,2
 Mojados,2
 "Mojonera, La",2
 Montemayor,2
@@ -1789,6 +1789,7 @@ Nuévalos,1
 Nàquera/Náquera,1
 Obejo,1
 Ochagavía/Otsagabia,1
+Ogíjares,1
 Ojós,1
 Olesa de Bonesvalls,1
 Oliola,1
@@ -1922,6 +1923,7 @@ Salomó,1
 Salorino,1
 Salteras,1
 Salvaleón,1
+Samos,1
 San Adrián,1
 San Andrés del Rabanedo,1
 San Asensio,1
