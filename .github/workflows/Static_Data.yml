@@ -28,28 +28,7 @@ jobs:
         pip install -r requirements.txt
         pip install setuptools --upgrade
 
-    - name: Fetch data via curl
-      run: |
-        curl -k -f https://pgm.mobie.pt/integration/nap/evChargingInfra | gzip > ./data/sources/PT_NAP_Static.xml.gz
-        curl -k -f https://nap.dgt.es/datex2/v3/miterd/EnergyInfrastructureTablePublication/electrolineras.xml | gzip > ./data/sources/ES_NAP_Static.xml.gz
-        curl -k -f https://afir.digitraffic.fi/api/charging-network/v1/locations/datex2-3.6/all | gzip > ./data/sources/FI_NAP_Static.json.gz
-
-    - name: Commit and push if the source data has changed
-      run: |
-        git pull
-        git config user.name "Automated"
-        git config user.email "actions@users.noreply.github.com"
-        git add -A
-        if git diff --cached --quiet; then
-          echo "SKIP_REMAINING=true" >> $GITHUB_ENV
-          exit 0
-        fi
-        timestamp=$(date -u)
-        git commit -m "Static data source: ${timestamp}" || exit 0
-        git push
-
-    - name: Run main Python script
-      if: ${{ env.SKIP_REMAINING != 'true' }}
+    - name: Download, parse DATEX and generate charts
       run: python ./src/parseDatex.py
 
     - name: Commit and push if it changed
@@ -58,6 +37,10 @@ jobs:
         git config user.name "Automated"
         git config user.email "actions@users.noreply.github.com"
         git add -A
+        if git diff --cached --quiet; then
+          echo "No changes to commit"
+          exit 0
+        fi
         timestamp=$(date -u)
         git commit -m "Static data outputs: ${timestamp}" || exit 0
         git push

@@ -1,7 +1,10 @@
 create table Countries (
     CountryIso char(2) primary key,
     CountryName varchar(50) not null,
-    DatexFormat varchar(10) not null  -- 'XML' or 'JSON' (DATEX II encoding)
+    DatexFormat varchar(10) not null,     -- 'XML' or 'JSON' (DATEX II encoding)
+    SourceUrl varchar(500) not null,
+    LastDataHash char(64) null,           -- SHA-256 hex of last ingested static payload
+    LastUpdateDate date null
 );
 
 create table Operators (

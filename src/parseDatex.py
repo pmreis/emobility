@@ -1,10 +1,19 @@
+import hashlib
 import sqlite3
 import xml.etree.ElementTree as et
 import os.path as osp
 from datetime import datetime as dt
 from pathlib import Path
-import pandas as pd
 import gzip
+import warnings
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import requests
+from urllib3.exceptions import InsecureRequestWarning
+
+warnings.simplefilter('ignore', InsecureRequestWarning)
 
 projRootPath = Path(__file__).resolve().parent.parent
 
@@ -54,17 +63,55 @@ def connect_db(db_name):
     return conn
 
 def load_countries(conn):
-    rows = conn.execute(
-        'select CountryIso, CountryName, DatexFormat from Countries order by CountryIso'
-    ).fetchall()
+    rows = conn.execute('''
+        select CountryIso, CountryName, DatexFormat, SourceUrl, LastDataHash, LastUpdateDate
+        from Countries
+        order by CountryIso
+    ''').fetchall()
     return [
-        {'CountryIso': r[0], 'CountryName': r[1], 'DatexFormat': r[2]}
+        {
+            'CountryIso': r[0],
+            'CountryName': r[1],
+            'DatexFormat': r[2],
+            'SourceUrl': r[3],
+            'LastDataHash': r[4],
+            'LastUpdateDate': r[5],
+        }
         for r in rows
     ]
 
 def static_source_name(country_iso, datex_format):
     ext = 'json' if datex_format.upper() == 'JSON' else 'xml'
     return f'{country_iso}_NAP_Static.{ext}'
+
+def download_static(url):
+    headers = {}
+    if 'digitraffic.fi' in url:
+        headers['Digitraffic-User'] = 'emobility-repo/parseDatex'
+    response = requests.get(url, headers=headers, timeout=300, verify=False)
+    response.raise_for_status()
+    return response.content
+
+def content_hash(content):
+    return hashlib.sha256(content).hexdigest()
+
+def save_static_gz(source_name, content):
+    filepath = osp.normpath(f'{projRootPath}/data/sources/{source_name}.gz')
+    Path(filepath).parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(filepath, 'wb') as f:
+        f.write(content)
+    return filepath
+
+def update_country_ingest_meta(conn, country_iso, data_hash):
+    conn.execute(
+        '''
+        update Countries
+        set LastDataHash = ?, LastUpdateDate = ?
+        where CountryIso = ?
+        ''',
+        (data_hash, dt.today().strftime('%Y-%m-%d'), country_iso)
+    )
+    conn.commit()
 
 # Decompress gz file and obtain the Datex II content into memory
 def decompress_datex(xml_file):
@@ -75,6 +122,69 @@ def decompress_datex(xml_file):
 
 def output_csv_path(country, filename):
     return osp.normpath(f'{projRootPath}/data/outputs/{country}_{filename}.csv')
+
+def generate_charts(conn, country):
+    data = pd.read_sql_query('''
+    with recursive
+        dates(InsertedDate) as (
+            values(date('now', '-29 days'))
+            union all
+            select date(InsertedDate, '+1 day')
+            from dates
+            where InsertedDate < date('now')
+        ),
+        lastDates as (
+            select InsertedDate, '0' as Qnt
+            from dates
+        ),
+        chargersCount as (
+            select c.InsertedDate, Count(c.ChargerId) as Qnt
+            from Chargers c
+            where c.CountryIso = :country
+                and c.InsertedDate >= date('now', '-29 days')
+            group by c.InsertedDate
+        ),
+        dataUnion as (
+            select *
+            from lastDates
+            union
+            select *
+            from chargersCount
+        )
+    select InsertedDate, sum(Qnt) Qnt
+    from dataUnion
+    group by InsertedDate
+    order by InsertedDate;
+    ''', conn, params={'country': country})
+
+    plt.style.use('dark_background')
+    fig, ax = plt.subplots()
+    fig.autofmt_xdate(rotation=90)
+
+    bars = ax.bar(
+        x=np.arange(len(data)),
+        height=data['Qnt'],
+        tick_label=data['InsertedDate'],
+        color='cornflowerblue'
+    )
+
+    for bar in bars:
+        height = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width() / 2, height, f'{height}', ha='center', va='bottom', fontsize=7)
+
+    average_y = np.mean(data['Qnt'])
+    plt.axhline(y=average_y, color='r', linestyle='--', label=f'Average Y: {average_y:.1f}')
+    ax.set_title(f'{country} — Deployed chargers in the last 30 days', color='white')
+    ax.set_xlabel('Date', color='white')
+    ax.set_ylabel('Number of deployed chargers', color='white')
+    ax.grid(True, color='gray', linestyle='--', alpha=0.5)
+    ax.xaxis.grid(False)
+    plt.xticks(fontsize=7, ha='center')
+    plt.legend()
+
+    filepath = osp.normpath(f'{projRootPath}/data/outputs/{country}_Last30DayDeployedChargers.png')
+    plt.savefig(filepath, dpi=300, bbox_inches='tight')
+    plt.close(fig)
 
 # Parse Datex II in memory and return data structure with Chargers and Plugs
 def parse_datex(datexInMemory, default_country):
@@ -689,17 +799,33 @@ def generate_output_csvs(conn, country):
 def main():
     db_name = 'data.db'
     conn = connect_db(db_name)
+    any_change = False
 
     for country_row in load_countries(conn):
         country = country_row['CountryIso']
         datex_format = country_row['DatexFormat']
+        source_url = country_row['SourceUrl']
+        last_hash = country_row['LastDataHash']
         source_name = static_source_name(country, datex_format)
 
-        if datex_format.upper() != 'XML':
-            print(f'Skipping {country}: DatexFormat={datex_format} not implemented yet ({source_name})')
+        print(f'{country}: downloading {source_url}')
+        content = download_static(source_url)
+        new_hash = content_hash(content)
+
+        if last_hash is not None and new_hash == last_hash:
+            print(f'{country}: unchanged ({new_hash[:12]}…), skip')
             continue
 
-        datex = decompress_datex(source_name)
+        print(f'{country}: changed, updating Countries and ingesting')
+        save_static_gz(source_name, content)
+        update_country_ingest_meta(conn, country, new_hash)
+        any_change = True
+
+        if datex_format.upper() != 'XML':
+            print(f'{country}: DatexFormat={datex_format} not implemented yet ({source_name})')
+            continue
+
+        datex = content.decode('utf-8-sig')
         data = parse_datex(datex, country)
         insert_operators(conn, data)
         insert_or_update_chargers(conn, data)
@@ -707,8 +833,10 @@ def main():
         insert_plugs(conn, data)
         insert_errors(conn, data)
         generate_output_csvs(conn, country)
+        generate_charts(conn, country)
 
-    conn.execute("VACUUM")
+    if any_change:
+        conn.execute("VACUUM")
     conn.close()
 
 if __name__ == "__main__":
