@@ -42,18 +42,16 @@ create index idx_RefillPoints_ChargerId on RefillPoints (ChargerId);
 
 create table Plugs (
     PlugId varchar(64) not null,          -- RefillPointId for 1st connector, RefillPointId#<n> for 2nd+
-    ChargerId varchar(64) not null,
     RefillPointId varchar(64) not null,
+    ChargerId varchar(64) not null,       -- part of RefillPoints composite FK (no direct FK to Chargers)
     PlugDesign varchar(30) not null,
     Voltage integer default 400 not null,
     Current integer default 16 not null,
     MaxPower integer default 11000 not null,
-    primary key (PlugId, ChargerId),
-    foreign key (ChargerId) references Chargers(ChargerId),
+    primary key (PlugId, RefillPointId, ChargerId),
     foreign key (RefillPointId, ChargerId) references RefillPoints(RefillPointId, ChargerId)
 );
 
-create index idx_Plugs_ChargerId on Plugs (ChargerId);
 create index idx_Plugs_RefillPoint on Plugs (RefillPointId, ChargerId);
 
 create table TempChargers (

@@ -825,10 +825,14 @@ def tmp_chargers_deltas(conn, data, country, commit=True):
             );
     ''', (country,))
 
-    # Delete child Plugs before parent RefillPoints to satisfy FK constraint
+    # Delete child Plugs via RefillPoints before parent RefillPoints to satisfy FK constraint
     cursor.execute('''
         delete from Plugs
-        where ChargerId in (select ChargerId from TempChargers);
+        where (RefillPointId, ChargerId) in (
+            select rp.RefillPointId, rp.ChargerId
+            from RefillPoints rp
+            where rp.ChargerId in (select ChargerId from TempChargers)
+        );
     ''')
 
     cursor.execute('''
@@ -909,12 +913,12 @@ def insert_plugs(conn, data, commit=True):
 
     for plug in data['plugs']:
         cursor.execute('''
-            insert or ignore into Plugs (ChargerId, RefillPointId, PlugId, PlugDesign, Voltage, Current, MaxPower)
+            insert or ignore into Plugs (PlugId, RefillPointId, ChargerId, PlugDesign, Voltage, Current, MaxPower)
             values (?, ?, ?, ?, ?, ?, ?);
         ''', (
-            plug['ChargerId'],
-            plug['RefillPointId'],
             plug['PlugId'],
+            plug['RefillPointId'],
+            plug['ChargerId'],
             plug['PlugDesign'],
             plug['Voltage'],
             plug['Current'],
@@ -1171,25 +1175,29 @@ def generate_output_csvs(conn, country):
 
     # Output Plugs Pt1
     query = pd.read_sql_query('''
-        select p.ChargerId, p.PlugId, p.MaxPower
+        select c.ChargerId, p.PlugId, p.MaxPower
         from Plugs p
-        join Chargers c on c.ChargerId = p.ChargerId
+        join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+            and rp.ChargerId = p.ChargerId
+        join Chargers c on c.ChargerId = rp.ChargerId
         where c.CountryIso = :country
             and p.PlugDesign != 'chademo'
-            and substr(p.ChargerId, 1, 1) <= 'L'
-        order by p.ChargerId, p.PlugId
+            and substr(c.ChargerId, 1, 1) <= 'L'
+        order by c.ChargerId, p.PlugId
     ''', conn, params=params)
     query.to_csv(output_csv_path(country, 'Plugs_NonChademo_1'), sep=",", index=None, mode="w")
 
     # Output Plugs Pt2
     query = pd.read_sql_query('''
-        select p.ChargerId, p.PlugId, p.MaxPower
+        select c.ChargerId, p.PlugId, p.MaxPower
         from Plugs p
-        join Chargers c on c.ChargerId = p.ChargerId
+        join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+            and rp.ChargerId = p.ChargerId
+        join Chargers c on c.ChargerId = rp.ChargerId
         where c.CountryIso = :country
             and p.PlugDesign != 'chademo'
-            and substr(p.ChargerId, 1, 1) > 'L'
-        order by p.ChargerId, p.PlugId
+            and substr(c.ChargerId, 1, 1) > 'L'
+        order by c.ChargerId, p.PlugId
     ''', conn, params=params)
     query.to_csv(output_csv_path(country, 'Plugs_NonChademo_2'), sep=",", index=None, mode="w")
 
