@@ -671,13 +671,42 @@ def parse_datex_json(datexInMemory, default_country):
 
     return data
 
+def enforce_unique_ids(data):
+    # RefillPointId and PlugId are global PKs: keep the first occurrence and flag RefillPoints reused by another charger
+    owners = {}
+    kept_refill_points = []
+    dropped_refill_points = set()
+    for refill_point in data['refill_points']:
+        refill_id = refill_point['RefillPointId']
+        owner = owners.get(refill_id)
+        if owner is None:
+            owners[refill_id] = refill_point['ChargerId']
+            kept_refill_points.append(refill_point)
+        elif owner == refill_point['ChargerId']:
+            next(rp for rp in kept_refill_points if rp['RefillPointId'] == refill_id)['MaxPower'] = refill_point['MaxPower']
+        else:
+            dropped_refill_points.add((refill_id, refill_point['ChargerId']))
+            logError(data, refill_point['ChargerId'], f'RefillPoint {refill_id} is already used by charger {owner}')
+    data['refill_points'] = kept_refill_points
+
+    seen_plugs = set()
+    kept_plugs = []
+    for plug in data['plugs']:
+        if (plug['RefillPointId'], plug['ChargerId']) in dropped_refill_points or plug['PlugId'] in seen_plugs:
+            continue
+        seen_plugs.add(plug['PlugId'])
+        kept_plugs.append(plug)
+    data['plugs'] = kept_plugs
+    data['errors'].sort(key=lambda r: (r['ChargerId'], r['Error']))
+    return data
+
 def parse_static(content, datex_format, country):
     text = content.decode('utf-8-sig')
     fmt = datex_format.upper()
     if fmt == 'XML':
-        return parse_datex(text, country)
+        return enforce_unique_ids(parse_datex(text, country))
     if fmt == 'JSON':
-        return parse_datex_json(text, country)
+        return enforce_unique_ids(parse_datex_json(text, country))
     raise ValueError(f'Unsupported DatexFormat {datex_format}')
 
 
@@ -828,8 +857,8 @@ def tmp_chargers_deltas(conn, data, country, commit=True):
     # Delete child Plugs via RefillPoints before parent RefillPoints to satisfy FK constraint
     cursor.execute('''
         delete from Plugs
-        where (RefillPointId, ChargerId) in (
-            select rp.RefillPointId, rp.ChargerId
+        where RefillPointId in (
+            select rp.RefillPointId
             from RefillPoints rp
             where rp.ChargerId in (select ChargerId from TempChargers)
         );
@@ -893,11 +922,33 @@ def insert_refill_points(conn, data, commit=True):
     cursor = conn.cursor()
 
     for refill_point in data['refill_points']:
+        # RefillPointId is the PK: the current feed supersedes any stale row (and its plugs) held by another charger
+        cursor.execute('''
+            delete from Plugs
+            where RefillPointId in (
+                select RefillPointId
+                from RefillPoints
+                where RefillPointId = ?
+                    and ChargerId <> ?
+            );
+        ''', (
+            refill_point['RefillPointId'],
+            refill_point['ChargerId']
+        ))
+        cursor.execute('''
+            delete from RefillPoints
+            where RefillPointId = ?
+                and ChargerId <> ?;
+        ''', (
+            refill_point['RefillPointId'],
+            refill_point['ChargerId']
+        ))
         cursor.execute('''
             insert into RefillPoints (RefillPointId, ChargerId, MaxPower)
             values (?, ?, ?)
-            on conflict (RefillPointId, ChargerId) do update
-            set MaxPower = excluded.MaxPower;
+            on conflict (RefillPointId) do update
+            set ChargerId = excluded.ChargerId,
+                MaxPower = excluded.MaxPower;
         ''', (
             refill_point['RefillPointId'],
             refill_point['ChargerId'],
@@ -913,12 +964,11 @@ def insert_plugs(conn, data, commit=True):
 
     for plug in data['plugs']:
         cursor.execute('''
-            insert or ignore into Plugs (PlugId, RefillPointId, ChargerId, PlugDesign, Voltage, Current, MaxPower)
-            values (?, ?, ?, ?, ?, ?, ?);
+            insert or ignore into Plugs (PlugId, RefillPointId, PlugDesign, Voltage, Current, MaxPower)
+            values (?, ?, ?, ?, ?, ?);
         ''', (
             plug['PlugId'],
             plug['RefillPointId'],
-            plug['ChargerId'],
             plug['PlugDesign'],
             plug['Voltage'],
             plug['Current'],
@@ -1033,7 +1083,6 @@ def generate_output_csvs(conn, country):
                 coalesce(rp.MaxPower, max(p.MaxPower)) as EffectivePower
             from RefillPoints rp
             left join Plugs p on p.RefillPointId = rp.RefillPointId
-                and p.ChargerId = rp.ChargerId
             group by rp.ChargerId, rp.RefillPointId
             having EffectivePower is not null
         )
@@ -1060,7 +1109,6 @@ def generate_output_csvs(conn, country):
                     coalesce(rp.MaxPower, max(p.MaxPower)) as EffectivePower
                 from RefillPoints rp
                 left join Plugs p on p.RefillPointId = rp.RefillPointId
-                    and p.ChargerId = rp.ChargerId
                 group by rp.ChargerId, rp.RefillPointId
                 having EffectivePower is not null
             ),
@@ -1178,7 +1226,6 @@ def generate_output_csvs(conn, country):
         select c.ChargerId, p.PlugId, p.MaxPower
         from Plugs p
         join RefillPoints rp on rp.RefillPointId = p.RefillPointId
-            and rp.ChargerId = p.ChargerId
         join Chargers c on c.ChargerId = rp.ChargerId
         where c.CountryIso = :country
             and p.PlugDesign != 'chademo'
@@ -1192,7 +1239,6 @@ def generate_output_csvs(conn, country):
         select c.ChargerId, p.PlugId, p.MaxPower
         from Plugs p
         join RefillPoints rp on rp.RefillPointId = p.RefillPointId
-            and rp.ChargerId = p.ChargerId
         join Chargers c on c.ChargerId = rp.ChargerId
         where c.CountryIso = :country
             and p.PlugDesign != 'chademo'

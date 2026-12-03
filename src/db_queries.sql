@@ -36,7 +36,8 @@ where PlugId in (
 
 select c.ChargerId, count(p.PlugId) plugCount
 from Chargers c
-left join Plugs p on p.ChargerId = c.ChargerId
+left join RefillPoints rp on rp.ChargerId = c.ChargerId
+left join Plugs p on p.RefillPointId = rp.RefillPointId
 where 1=1
     and c.Active = 'Yay'
 group by c.ChargerId
@@ -72,7 +73,8 @@ order by month;
 
 select p.*
 from Plugs p
-join Chargers c on c.ChargerId = p.ChargerId
+join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+join Chargers c on c.ChargerId = rp.ChargerId
 join Operators o on o.OperatorAbb = c.OperatorAbb
 where o.OperatorAbb = 'IOY'
 order by c.ChargerId
@@ -169,8 +171,9 @@ where Id in ('0806', '4201', '3101', '4501');
 
 select c.ChargerId, c.Status
 from Chargers c
-left outer join Plugs p on p.ChargerId = c.ChargerId
-where p.ChargerId is null;
+left outer join RefillPoints rp on rp.ChargerId = c.ChargerId
+left outer join Plugs p on p.RefillPointId = rp.RefillPointId
+where p.PlugId is null;
 
 
 with recursive
@@ -261,7 +264,8 @@ order by k.ChargerId;
 -- Installed power per Operator
 select o.OperatorAbb, o.OperatorName, sum(p.MaxPower)/1000 'Total Power (kW)'
 from Plugs p
-join Chargers c on c.ChargerId = p.ChargerId
+join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+join Chargers c on c.ChargerId = rp.ChargerId
 join Operators o on o.OperatorAbb = c.OperatorAbb
 where o.CountryIso = 'PT'
     and c.Status = 'Present'
@@ -273,7 +277,8 @@ with
 galpGroupData as (
     select 'GRG' OperatorAbb, 'Grupo Galp (GLP+GLG+MLT)' OperatorName, sum(p.MaxPower)/1000 total
     from Plugs p
-    join Chargers c on c.ChargerId = p.ChargerId
+    join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+    join Chargers c on c.ChargerId = rp.ChargerId
     join Operators o on o.OperatorAbb = c.OperatorAbb
     where o.OperatorAbb in ('GLP', 'GLG', 'MLT')
         and o.CountryIso = 'PT'
@@ -282,7 +287,8 @@ galpGroupData as (
 allDataExpectGalp as (
     select o.OperatorAbb, o.OperatorName, sum(p.MaxPower)/1000 total
     from Plugs p
-    join Chargers c on c.ChargerId = p.ChargerId
+    join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+    join Chargers c on c.ChargerId = rp.ChargerId
     join Operators o on o.OperatorAbb = c.OperatorAbb
     where o.OperatorAbb not in ('GLP', 'GLG', 'MLT')
         and o.CountryIso = 'PT'
@@ -350,14 +356,16 @@ from cte2;
 
 select c.InsertedDate, p.*
 from Plugs p
-join Chargers c on c.ChargerId = p.ChargerId
+join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+join Chargers c on c.ChargerId = rp.ChargerId
 where 1=1
     and c.InsertedDate = '2026-05-23'
-order by p.ChargerId, p.PlugId;
+order by c.ChargerId, p.PlugId;
 
 select c.InsertedDate, p.*
 from Plugs p
-join Chargers c on c.ChargerId = p.ChargerId
+join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+join Chargers c on c.ChargerId = rp.ChargerId
 where 1=1
     --and c.InsertedDate = '2026-05-23'
     and c.ChargerId in (
@@ -368,22 +376,24 @@ where 1=1
         'VNF-00045',
         'VNF-00063'
     )
-order by p.ChargerId, p.PlugId;
+order by c.ChargerId, p.PlugId;
 
 
 select c.InsertedDate, p.*
 from Plugs p
-join Chargers c on c.ChargerId = p.ChargerId
+join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+join Chargers c on c.ChargerId = rp.ChargerId
 where 1=1
     and c.ChargerId in (
         'CDN-00008'
     )
-order by p.ChargerId, p.PlugId;
+order by c.ChargerId, p.PlugId;
 
 
 select c.ChargerId, count(p.PlugId)
 from Plugs p
-join Chargers c on c.ChargerId = p.ChargerId
+join RefillPoints rp on rp.RefillPointId = p.RefillPointId
+join Chargers c on c.ChargerId = rp.ChargerId
 where 1=1
 and c.OperatorAbb = 'FCT'
 and c.ChargerId = 'CDN-00008'
