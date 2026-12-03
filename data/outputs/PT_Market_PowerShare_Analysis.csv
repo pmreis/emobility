@@ -1,8 +1,8 @@
 OperatorAbb,OperatorName,Total Power (kW)
-GLP,Galp Power OPC,188519
-FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",172110
+GLP,Galp Power OPC,188424
+FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",179710
 HRZ,"Powerdot, S.A",170355
-EDP,EDP Comercial,162050
+EDP,EDP Comercial,161907
 CNT,"Modelo Continente Hipermercados, S.A.",77128
 ATL,"Atlante Infra Portugal, S.A",72585
 TSL,Tesla,49200
@@ -13,7 +13,7 @@ MOT,Mota-Engil Renewing,27384
 HLX,"Helexia II Energy Services, Lda.",26428
 PRI,"Prio.E Mobility Solutions, Lda",22782
 CPS,Cepsa Portuguesa Petroleos,21850
-GLG,Galpgeste,20518
+GLG,Galpgeste,19946
 EPK,Telpark,12978
 DTE,"DTE, Instalacoes Especiais",10251
 IBD,"Iberdrola Clientes Portugal, Unipessoal, Lda",10205
@@ -40,7 +40,7 @@ PLG,"e-Plug, Lda",1154
 LOG,uCharge,1141
 VEI,Veimonte Lda,1122
 HEX,"HEXAGONAL OCEAN, LDA",1092
-HGP,"High Green Power, Unipessoal Lda.",808
+HGP,"High Green Power, Unipessoal Lda.",937
 LUZ,"LUSIADAENERGIA, S.A.",738
 GLD,Gold Energy,613
 CIR,"Circuitos Energy Solutions, Lda.",604
