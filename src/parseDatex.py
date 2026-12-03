@@ -379,18 +379,22 @@ def parse_datex(datexInMemory, default_country):
                 current_text = element_text(connector.find('.//ns6:maximumCurrent', ns))
                 max_power_text = element_text(connector.find('.//ns6:maxPowerAtSocket', ns))
 
-                # Defaults match db_schema.sql when ES (or others) omit electrical fields
+                # Defaults match db_schema.sql when ES (or others) omit electrical fields; a reported 0 is stored as-is but logged, since MaxPower depends on Voltage and Current (400V vs 800V cars)
                 if voltage_text is None:
                     logError(data, site_id, f'Voltage is missing on Plug {plug_id}')
                     voltage = 400
                 else:
                     voltage = int(float(voltage_text))
+                    if voltage == 0:
+                        logError(data, site_id, f'Voltage is 0 on Plug {plug_id}')
 
                 if current_text is None:
                     logError(data, site_id, f'Current is missing on Plug {plug_id}')
                     current = 16
                 else:
                     current = int(float(current_text))
+                    if current == 0:
+                        logError(data, site_id, f'Current is 0 on Plug {plug_id}')
 
                 if max_power_text is None:
                     logError(data, site_id, f'MaxPower is missing on Plug {plug_id}')
@@ -634,18 +638,22 @@ def parse_datex_json(datexInMemory, default_country):
                 current_text = json_text(connector.get('maximumCurrent'))
                 max_power_text = json_text(connector.get('maxPowerAtSocket'))
 
-                # Defaults match db_schema.sql when a publisher omits electrical fields
+                # Defaults match db_schema.sql when a publisher omits electrical fields; a reported 0 is stored as-is but logged, since MaxPower depends on Voltage and Current (400V vs 800V cars)
                 if voltage_text is None:
                     logError(data, site_id, f'Voltage is missing on Plug {plug_id}')
                     voltage = 400
                 else:
                     voltage = int(float(voltage_text))
+                    if voltage == 0:
+                        logError(data, site_id, f'Voltage is 0 on Plug {plug_id}')
 
                 if current_text is None:
                     logError(data, site_id, f'Current is missing on Plug {plug_id}')
                     current = 16
                 else:
                     current = int(float(current_text))
+                    if current == 0:
+                        logError(data, site_id, f'Current is 0 on Plug {plug_id}')
 
                 if max_power_text is None:
                     logError(data, site_id, f'MaxPower is missing on Plug {plug_id}')
