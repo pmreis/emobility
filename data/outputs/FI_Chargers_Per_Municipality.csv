@@ -1,6 +1,6 @@
 City,Qty
-Helsinki,488
-Tampere,206
+Helsinki,487
+Tampere,219
 Vantaa,193
 Espoo,170
 Turku,136
@@ -12,7 +12,7 @@ Jyväskylä,77
 Lappeenranta,72
 Rovaniemi,71
 Seinäjoki,70
-Kouvola,68
+Kouvola,69
 Lahti,65
 Pori,62
 Joensuu,61
@@ -27,7 +27,7 @@ Tuusula,41
 Forssa,36
 Imatra,36
 Mäntsälä,34
-Raisio,33
+Raisio,34
 Kirkkonummi,32
 Nokia,29
 Pirkkala,29
@@ -69,6 +69,7 @@ Muurame,13
 Parainen,13
 Vihti,13
 Hamina,12
+Heinola,12
 Kitee,12
 Klaukkala,12
 Nakkila,12
@@ -77,7 +78,6 @@ Pudasjärvi,12
 Pyhäjärvi,12
 Ylivieska,12
 Harjavalta,11
-Heinola,11
 Kausala,11
 Lapua,11
 Orimattila,11
@@ -139,7 +139,6 @@ Keminmaa,6
 Kilpisjärvi,6
 Kolari,6
 Kuusankoski,6
-Muonio,6
 Pyhtää,6
 Rukatunturi,6
 Siilinjärvi,6
@@ -172,7 +171,6 @@ Rautalampi,5
 Rääkkylä,5
 Sauvo,5
 Savitaipale,5
-Sirkka,5
 Siuntio,5
 Taivalkoski,5
 Tohmajärvi,5
@@ -190,6 +188,7 @@ Kuhmoinen,4
 Kurikka,4
 Lapinlahti,4
 Littoinen,4
+Muonio,4
 Mynämäki,4
 Outokumpu,4
 Pelkosenniemi,4
@@ -197,6 +196,7 @@ Pälkäne,4
 Riihikoski,4
 Röykkä,4
 Sievi,4
+Sirkka,4
 Somero,4
 Suomussalmi,4
 Sysmä,4
@@ -303,6 +303,7 @@ Peräseinäjoki,2
 Pojanluoma,2
 Pukkila,2
 Puumala,2
+Päijät-Häme,2
 RAUMA,2
 Renko,2
 Ristiina,2
@@ -395,6 +396,7 @@ Kelloselkä,1
 Kemiönsaari,1
 Kerimäki,1
 Kerkkoo,1
+Keski-Suomi,1
 Keuruu Haapamäki,1
 Kiihtelysvaara,1
 Kiiminki,1
@@ -477,7 +479,6 @@ Pyhajarvi,1
 Pyhäjoki,1
 Pyhäntä,1
 Pyhätunturi,1
-Päijät-Häme,1
 Päivärinne,1
 ROVANIEMI,1
 Ranta,1
