@@ -1,7 +1,7 @@
 City,Qty
 Lisboa,891
 Cascais,483
-Porto,239
+Porto,242
 Vila Nova de Gaia,196
 Oeiras,195
 Loulé,178
@@ -14,8 +14,8 @@ Leiria,131
 Albufeira,125
 Barreiro,124
 Guimarães,124
+Coimbra,120
 Almada,119
-Coimbra,119
 Viseu,110
 Montijo,104
 Amadora,94
@@ -37,8 +37,8 @@ Funchal,61
 Santarém,60
 Ovar,59
 Palmela,59
-Null,57
 Gondomar,56
+Null,56
 Castelo Branco,55
 Mafra,54
 Figueira da Foz,53
@@ -74,10 +74,10 @@ Felgueiras,31
 Ílhavo,31
 Fundão,30
 Ponte de Lima,30
+"Lagoa, Faro",29
 Vila Real de Santo António,29
 Alcácer do Sal,28
 Amarante,28
-"Lagoa, Faro",28
 Anadia,27
 Estarreja,27
 Lamego,27
@@ -275,6 +275,7 @@ Pedrógão Grande,3
 Penela,3
 Povoação,3
 Quarteira,3
+Queluz,3
 Quinta do Conde,3
 Santa Marta de Penaguião,3
 Santana,3
@@ -326,7 +327,6 @@ Penamacor,2
 Penedono,2
 Pinhal Novo,2
 Pinhel,2
-Queluz,2
 Régua,2
 Sardoal,2
 São Bartolomeu Messines,2
