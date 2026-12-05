@@ -1,5 +1,5 @@
 City,Qty
-Helsinki,486
+Helsinki,488
 Tampere,222
 Vantaa,193
 Espoo,170
@@ -7,11 +7,11 @@ Turku,136
 Kuopio,110
 Oulu,107
 Vaasa,86
-Hämeenlinna,79
+Hämeenlinna,80
 Jyväskylä,79
 Lappeenranta,72
 Rovaniemi,72
-Seinäjoki,71
+Seinäjoki,70
 Kouvola,69
 Lahti,65
 Porvoo,63
@@ -20,8 +20,8 @@ Joensuu,61
 Kotka,55
 Hyvinkää,49
 Rauma,47
+Mikkeli,46
 Kokkola,45
-Mikkeli,45
 Järvenpää,43
 Tuusula,42
 Forssa,36
@@ -34,7 +34,7 @@ Pirkkala,29
 Kangasala,27
 Kerava,27
 TURKU,26
-Lempäälä,24
+Lempäälä,25
 Salo,24
 Ylöjärvi,24
 Lohja,23
@@ -81,12 +81,12 @@ Ylivieska,12
 Harjavalta,11
 Kausala,11
 Lapua,11
+Loimaa,11
 Orimattila,11
 Ulvila,11
 Haapajärvi,10
 Huittinen,10
 Inkoo,10
-Loimaa,10
 Mariehamn,10
 Parkano,10
 Uusikaupunki,10
@@ -150,6 +150,7 @@ Vierumäki,6
 -,5
 Alajärvi,5
 EURA,5
+Heinävesi,5
 Iittala,5
 Ilmajoki,5
 Inkeroinen,5
@@ -179,7 +180,6 @@ Akaa,4
 Enontekiö,4
 Eura,4
 Haapavesi,4
-Heinävesi,4
 Honkajoki,4
 Humppila,4
 Joroinen,4

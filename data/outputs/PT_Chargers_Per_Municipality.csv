@@ -1,9 +1,9 @@
 City,Qty
 Lisboa,891
-Cascais,483
+Cascais,484
 Porto,242
-Vila Nova de Gaia,196
 Oeiras,195
+Vila Nova de Gaia,188
 Loulé,178
 Sintra,170
 Matosinhos,162
@@ -14,13 +14,13 @@ Leiria,131
 Albufeira,125
 Barreiro,124
 Guimarães,124
+Almada,122
 Coimbra,120
-Almada,119
 Viseu,110
 Montijo,104
 Amadora,94
 Moita,91
-Torres Vedras,89
+Torres Vedras,91
 Faro,83
 Santa Maria da Feira,82
 Setúbal,80
@@ -79,10 +79,10 @@ Vila Real de Santo António,29
 Alcácer do Sal,28
 Amarante,28
 Anadia,27
-Estarreja,27
 Lamego,27
 Marinha Grande,27
 Trofa,27
+Estarreja,26
 Sesimbra,26
 Albergaria-a-Velha,25
 Lousada,25
@@ -102,6 +102,7 @@ Mangualde,19
 Oliveira do Bairro,19
 Portalegre,19
 Santa Cruz,19
+Tondela,19
 Vila Verde,19
 Óbidos,19
 Aljustrel,18
@@ -109,7 +110,6 @@ Lourinhã,18
 Marco de Canaveses,18
 Oliveira do Hospital,18
 Seia,18
-Tondela,18
 Arruda dos Vinhos,17
 Machico,16
 Ribeira Grande,16
@@ -118,6 +118,7 @@ Benavente,15
 Rio Maior,15
 Salvaterra de Magos,15
 Santiago do Cacém,15
+Lousã,14
 Montemor-o-Novo,14
 Peso da Régua,14
 Porto de Mós,14
@@ -127,7 +128,6 @@ Angra do Heroísmo,13
 Arcos de Valdevez,13
 Castro Marim,13
 Elvas,13
-Lousã,13
 Porto Santo,13
 Sines,13
 São Pedro do Sul,13
@@ -183,11 +183,13 @@ Leça do Balio,7
 Manteigas,7
 Vila Nova de Cerveira,7
 Vila Velha de Ródão,7
+Alijó,6
 Almodôvar,6
 Amares,6
 Arganil,6
 Belmonte,6
 Cartaxo,6
+Celorico de Basto,6
 Câmara de Lobos,6
 Golegã,6
 Murtosa,6
@@ -200,14 +202,12 @@ Viana do Alentejo,6
 Vila Franca do Campo,6
 Vila Nova de Foz Côa,6
 Vila Nova de Paiva,6
-Alijó,5
 Aljezur,5
 Alvaiázere,5
 Ansião,5
 Arouca,5
 Castelo de Paiva,5
 Castro Verde,5
-Celorico de Basto,5
 Ferreira do Zêzere,5
 "Lagoa, Azores",5
 Macedo de Cavaleiros,5

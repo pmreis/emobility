@@ -1,18 +1,18 @@
 OperatorAbb,OperatorName,Total Power (kW)
-GRG,Grupo Galp (GLP+GLG+MLT),218052
+GRG,Grupo Galp (GLP+GLG+MLT),218174
 FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",180190
-HRZ,"Powerdot, S.A",170355
-EDP,EDP Comercial,161907
+HRZ,"Powerdot, S.A",172719
+EDP,EDP Comercial,161764
 CNT,"Modelo Continente Hipermercados, S.A.",77598
 ATL,"Atlante Infra Portugal, S.A",72585
 TSL,Tesla,49200
 IOY,IONITY GmbH,39100
 TRK,WOWPLUG,36235
 REP,REPSOL PORTUGUESA LDA,31758
-MOT,Mota-Engil Renewing,27384
+MOT,Mota-Engil Renewing,29624
 HLX,"Helexia II Energy Services, Lda.",26428
-PRI,"Prio.E Mobility Solutions, Lda",22782
-CPS,Cepsa Portuguesa Petroleos,21850
+PRI,"Prio.E Mobility Solutions, Lda",23022
+CPS,Cepsa Portuguesa Petroleos,21950
 EPK,Telpark,12978
 DTE,"DTE, Instalacoes Especiais",10251
 IBD,"Iberdrola Clientes Portugal, Unipessoal, Lda",10205
@@ -26,7 +26,7 @@ MOO,Siva - Sociedade de Importação de Veículos Automóveis,3251
 SEG,SEGMA - Serviços de Engenharia Gestão e Manutenção Lda,2941
 ACC,"ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA",2380
 EVI,EVIO - Electrical Mobility,2277
-KLS,"Kilometer Low Cost II Serviços, SA",2173
+KLS,"Kilometer Low Cost II Serviços, SA",2195
 EVC,"EVCE POWER, LDA. / MOBISMART",2128
 EVP,"EVpower, Charging Solutions Lda",1949
 FAC,FactorENERGIA,1936
@@ -38,7 +38,7 @@ PLG,"e-Plug, Lda",1154
 LOG,uCharge,1141
 VEI,Veimonte Lda,1122
 HEX,"HEXAGONAL OCEAN, LDA",1092
-HGP,"High Green Power, Unipessoal Lda.",937
+HGP,"High Green Power, Unipessoal Lda.",756
 LUZ,"LUSIADAENERGIA, S.A.",738
 GLD,Gold Energy,613
 CIR,"Circuitos Energy Solutions, Lda.",604
