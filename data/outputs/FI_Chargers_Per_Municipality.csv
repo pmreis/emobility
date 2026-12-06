@@ -1,7 +1,7 @@
 City,Qty
 Helsinki,488
 Tampere,222
-Vantaa,193
+Vantaa,194
 Espoo,170
 Turku,136
 Kuopio,110
@@ -11,8 +11,8 @@ Hämeenlinna,80
 Jyväskylä,79
 Lappeenranta,72
 Rovaniemi,72
+Kouvola,70
 Seinäjoki,70
-Kouvola,69
 Lahti,65
 Porvoo,63
 Pori,62
@@ -232,6 +232,7 @@ Kustavi,3
 Kälviä,3
 Kärsämäki,3
 Lammi,3
+Lappi,3
 Liperi,3
 Lumijoki,3
 Miehikkälä,3
@@ -281,7 +282,6 @@ Kurkimäki,2
 Kuusisto,2
 LAITILA,2
 Lappajärvi,2
-Lappi,2
 Leppävesi,2
 Loppi,2
 Luumäki,2
