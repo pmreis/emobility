@@ -97,70 +97,76 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 
 ### Static data rating scale (0–10)
 
+Static AFIR data only (no live status, no prices). **Compliant** means open, free-access DATEX II. OCPI is not DATEX II. The more blocking the issue, the lower the score.
+
 | Score | Meaning |
 |------:|---------|
-| 0 | No data published |
-| 1 | Data published but spread between multiple sources (sites), like CPOs. No DATEX II format |
-| 2 | Data published on a single site, but spread between multiple API calls or files. No DATEX II format |
-| 3 | Data published on a single site, in a single file / endpoint but no DATEX II format available |
-| 4 | Data published but requires contract |
-| 5 | Data published but requires account creation |
-| 6 | Data published in a single endpoint / file in XML similar to DATEX II, but not fully DATEX II compliant |
-| 7 | Data published in a single endpoint / file in fully DATEX II compliant format |
-| 8 | Data published in fully compliant DATEX II but misses required infrastructure data, like voltage, current or connectors on RefillPoints |
-| 9 | Data published in fully compliant DATEX II but values are incorrect (coordinates, voltage, power or current) |
-| 10 | All data is correct and in the correct format |
+| 0 | No data published online |
+| 1 | Data published but requires contract |
+| 2 | Data published but requires account creation |
+| 3 | Data published openly (no account), but spread between multiple sources (sites), like CPOs. No DATEX II format |
+| 4 | Data published openly (no account) on a single site, but spread between multiple API calls or files. No DATEX II format |
+| 5 | Data published openly (no account) on a single site, in a single file / endpoint but no DATEX II format available |
+| 6 | Data published openly (no account) in a single endpoint / file in XML similar to DATEX II, but not fully DATEX II compliant |
+| 7 | Data published openly (no account) in a single endpoint / file in fully DATEX II compliant format |
+| 8 | Data published openly (no account) in fully compliant DATEX II but misses required infrastructure data, like voltage, current or connectors on RefillPoints |
+| 9 | Data published openly (no account) in fully compliant DATEX II but values are incorrect (coordinates, voltage, power or current) |
+| 10 | All data is correct and in the correct format, open and DATEX II |
+
+Gated access ranks below all open publication, and format then ranks within open data.
 
 ### Static data ratings
 
 | Country | Rating | Description |
 |:-------:|:-------|:------------|
-| AT | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published but requires account creation |
-| BE | ⭐☆☆☆☆☆☆☆☆☆ (1) | Data published but spread between multiple sources (sites), like CPOs. No DATEX II format |
-| BG | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published |
-| CH | ⭐⭐⭐☆☆☆☆☆☆☆ (3) | Data published on a single site, in a single file / endpoint but no DATEX II format available |
-| CY | ⭐⭐⭐⭐⭐⭐☆☆☆☆ (6) | Data published in a single endpoint / file in XML similar to DATEX II, but not fully DATEX II compliant |
-| CZ | ⭐⭐⭐☆☆☆☆☆☆☆ (3) | Data published on a single site, in a single file / endpoint but no DATEX II format available |
-| DE | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published on a single site, but spread between multiple API calls or files. No DATEX II format |
-| DK | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published but requires account creation |
-| EE | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published |
-| EL | ⭐⭐⭐☆☆☆☆☆☆☆ (3) | Data published on a single site, in a single file / endpoint but no DATEX II format available |
-| ES | ⭐⭐⭐⭐⭐⭐⭐⭐☆☆ (8) | Data published in fully compliant DATEX II but misses required infrastructure data, like voltage, current or connectors on RefillPoints |
-| FI | ⭐⭐⭐⭐⭐⭐⭐⭐⭐☆ (9) | Data published in fully compliant DATEX II but values are incorrect (coordinates, voltage, power or current) |
-| FR | ⭐⭐⭐☆☆☆☆☆☆☆ (3) | Data published on a single site, in a single file / endpoint but no DATEX II format available |
-| HR | ⭐☆☆☆☆☆☆☆☆☆ (1) | Data published but spread between multiple sources (sites), like CPOs. No DATEX II format |
-| HU | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published but requires account creation |
-| IE | ⭐☆☆☆☆☆☆☆☆☆ (1) | Data published but spread between multiple sources (sites), like CPOs. No DATEX II format |
-| IS | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published |
-| IT | ⭐⭐⭐⭐☆☆☆☆☆☆ (4) | Data published but requires contract |
-| LI | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published |
-| LT | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published on a single site, but spread between multiple API calls or files. No DATEX II format |
-| LU | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published but requires account creation |
-| LV | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published but requires account creation |
-| MT | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published |
-| NL | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published on a single site, but spread between multiple API calls or files. No DATEX II format |
-| NO | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published but requires account creation |
-| PL | ⭐⭐⭐⭐☆☆☆☆☆☆ (4) | Data published but requires contract |
-| PT | ⭐⭐⭐⭐⭐⭐⭐⭐☆☆ (8) | Data published in fully compliant DATEX II but misses required infrastructure data, like voltage, current or connectors on RefillPoints |
-| RO | ⭐☆☆☆☆☆☆☆☆☆ (1) | Data published but spread between multiple sources (sites), like CPOs. No DATEX II format |
-| SE | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published but requires account creation |
-| SI | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published but requires account creation |
-| SK | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published |
-| UK | ⭐☆☆☆☆☆☆☆☆☆ (1) | Data published but spread between multiple sources (sites), like CPOs. No DATEX II format |
+| AT | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| BE | ⭐☆☆☆☆☆☆☆☆☆ (1) | Data published but requires contract |
+| BG | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published online |
+| CH | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published openly (no account) on a single site, in a single file / endpoint but no DATEX II format available |
+| CY | ⭐⭐⭐⭐⭐⭐☆☆☆☆ (6) | Data published openly (no account) in a single endpoint / file in XML similar to DATEX II, but not fully DATEX II compliant |
+| CZ | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published openly (no account) on a single site, in a single file / endpoint but no DATEX II format available |
+| DE | ⭐⭐⭐⭐☆☆☆☆☆☆ (4) | Data published openly (no account) on a single site, but spread between multiple API calls or files. No DATEX II format |
+| DK | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| EE | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published online |
+| EL | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published openly (no account) on a single site, in a single file / endpoint but no DATEX II format available |
+| ES | ⭐⭐⭐⭐⭐⭐⭐⭐⭐☆ (9) | Data published openly (no account) in fully compliant DATEX II but values are incorrect (coordinates, voltage, power or current) |
+| FI | ⭐⭐⭐⭐⭐⭐⭐⭐⭐☆ (9) | Data published openly (no account) in fully compliant DATEX II but values are incorrect (coordinates, voltage, power or current) |
+| FR | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published openly (no account) on a single site, in a single file / endpoint but no DATEX II format available |
+| HR | ⭐⭐⭐☆☆☆☆☆☆☆ (3) | Data published openly (no account), but spread between multiple sources (sites), like CPOs. No DATEX II format |
+| HU | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| IE | ⭐⭐⭐☆☆☆☆☆☆☆ (3) | Data published openly (no account), but spread between multiple sources (sites), like CPOs. No DATEX II format |
+| IS | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published online |
+| IT | ⭐☆☆☆☆☆☆☆☆☆ (1) | Data published but requires contract |
+| LI | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published online |
+| LT | ⭐⭐⭐⭐⭐⭐⭐⭐☆☆ (8) | Data published openly (no account) in fully compliant DATEX II but misses required infrastructure data, like voltage, current or connectors on RefillPoints |
+| LU | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| LV | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| MT | ⭐⭐⭐⭐⭐☆☆☆☆☆ (5) | Data published openly (no account) on a single site, in a single file / endpoint but no DATEX II format available |
+| NL | ⭐⭐⭐⭐☆☆☆☆☆☆ (4) | Data published openly (no account) on a single site, but spread between multiple API calls or files. No DATEX II format |
+| NO | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| PL | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| PT | ⭐⭐⭐⭐⭐⭐⭐⭐☆☆ (8) | Data published openly (no account) in fully compliant DATEX II but misses required infrastructure data, like voltage, current or connectors on RefillPoints |
+| RO | ⭐⭐⭐☆☆☆☆☆☆☆ (3) | Data published openly (no account), but spread between multiple sources (sites), like CPOs. No DATEX II format |
+| SE | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| SI | ⭐⭐☆☆☆☆☆☆☆☆ (2) | Data published but requires account creation |
+| SK | ☆☆☆☆☆☆☆☆☆☆ (0) | No data published online |
+| UK | ⭐⭐⭐☆☆☆☆☆☆☆ (3) | Data published openly (no account), but spread between multiple sources (sites), like CPOs. No DATEX II format |
+
+Four countries are compliant (open, free-access DATEX II): PT (8), LT (8), ES (9) and FI (9).
 
 ### AT - Austria
 
 - NAP: https://mobilitydata.gv.at
-- Format: E-Control Ladestellenverzeichnis (XLSX), not DATEX II
+- Format (note only): E-Control Ladestellenverzeichnis (XLSX), not DATEX II
 - Access: API with **free account**
-- Finding: national register exists; not open DATEX II without registration
+- Finding: national register exists, but account creation is required, so this is not open data
 
 ### BE - Belgium
 
 - NAP: https://transportdata.be
-- Format: mix (OCPI / DATEX II / AFIR Energy Infrastructure) per provider
-- Access: **API key or token** per provider (partial network coverage)
-- Finding: DATEX II appears for some CPOs, but not a single open national dump
+- Format (note only): contract-based datasets (Eco-Movement, OCPI 2.2 and a DATEX II data model)
+- Access: **contract** required
+- Finding: not open; a claimed DATEX II model does not raise the score
 
 ### BG - Bulgaria
 
@@ -200,9 +206,9 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 ### DK - Denmark
 
 - NAP: https://nap.vd.dk (Dataudveksleren)
-- Format: DATEX II v3 / AFIR Energy Infrastructure (per CPO)
+- Format (note only): DATEX II v3 / AFIR Energy Infrastructure claimed (per CPO)
 - Access: **NAP registration / login** required to discover/use endpoints; partial CPO coverage
-- Finding: DATEX II exists, but gated — fails the no-account bar
+- Finding: account required; the DATEX II claim is not checked here
 
 ### EE - Estonia
 
@@ -224,7 +230,7 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 - Map of fast chargers (greater than 43 kW): https://www.mapareve.es/mapa-puntos-recarga
 - Format: DATEX II v3 EnergyInfrastructureTablePublication
 - Access: **open download, no account**
-- Finding: meets the open DATEX II bar used in this repo
+- Finding: open DATEX II, but values are incorrect (6,682 voltage and 6,678 current values are 0, and the country field is missing on all 12,178 sites)
 
 #### Deployed chargers in the last 30 days
 
@@ -264,9 +270,9 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 ### HU - Hungary
 
 - NAP: https://napportal.kozut.hu
-- Format: DATEX II 3.3 (subscribed datasets, e.g. CPO aggregates)
+- Format (note only): DATEX II 3.3 claimed (subscribed datasets, e.g. CPO aggregates)
 - Access: **account + per-dataset subscription**
-- Finding: DATEX II gated
+- Finding: account required; claimed DATEX II is not checked without access
 
 ### IE - Ireland
 
@@ -283,8 +289,9 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 ### IT - Italy
 
 - NAP / PUN: https://cciss.it (Piattaforma Unica Nazionale)
-- Format: expected DATEX II; access **login / formal contract**
-- Finding: not publicly scrapable
+- Format (note only): DATEX II expected, not verified
+- Access: **formal contract**
+- Finding: contract required; not publicly scrapable
 
 ### LI - Liechtenstein
 
@@ -294,28 +301,31 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 ### LT - Lithuania
 
 - Source: https://ev.vialietuva.lt
-- Format: OCPI 2.3 JSON API
-- Access: open paginated API
-- Finding: open non-DATEX
+- Static DATEX II: https://ev.vialietuva.lt/publicdata/EnergyInfrastructureTablePublication
+- Format: DATEX II EnergyInfrastructureTablePublication
+- Access: **open download, no account**
+- Finding: open national DATEX II (3,708 sites). No voltage or current fields, so required infrastructure data is missing. Future `lastUpdated` values and uneven connectors per refill point also show up
 
 ### LU - Luxembourg
 
 - Portal: https://data.public.lu
-- Format: Chargy feed (KML)
-- Access: API key published in catalog
-- Finding: open-ish non-DATEX (key in catalog)
+- Format (note only): Chargy feed (KML), not DATEX II
+- Access: **account creation / API key**
+- Finding: key required, so this is not open publication
 
 ### LV - Latvia
 
 - NAP: https://transportdata.gov.lv
-- Format: DATEX II v3.4 (Eco-Movement dataset on NAP)
-- Access: **account + dataset key**
-- Finding: DATEX II gated
+- Format (note only): DATEX II v3.4 claimed (Eco-Movement dataset on NAP); EAFO also lists OCPI JSON behind registration. DATEX II claim unverified
+- Access: **account + token**
+- Finding: registration required; claimed format does not change the score
 
 ### MT - Malta
 
-- Geoservices / informal map exports; no solid official NAP DATEX charging feed
-- Finding: weak / third-party style coverage
+- Open ArcGIS layer ("Charging Points"): https://geoservices.transport.gov.mt/arcgis/rest/services/TM_Maps/eGIS_TransportFeatures/MapServer/4
+- Format: Transport Malta eGIS JSON/GeoJSON, not DATEX II
+- Access: **open, no account** (185 points)
+- Finding: open single layer, no DATEX II. Earlier notes here called this informal map coverage
 
 ### NL - Netherlands
 
@@ -328,16 +338,16 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 
 - Info: https://info.nobil.no/api
 - Doc: https://info.nobil.no/images/API-dokumentasjon/API_NOBIL_Documentation_v3_20240603.pdf
-- Format: NOBIL API v3 JSON (not DATEX II)
-- Access: free API key
-- Finding: mature open-ish non-DATEX register; NAPCORE-associated, not EU AFIR-bound the same way
+- Format (note only): NOBIL API v3 JSON (not DATEX II)
+- Access: **free API key**
+- Finding: API key required, so not open publication; NAPCORE-associated, not EU AFIR-bound the same way
 
 ### PL - Poland
 
 - NAP: https://kpd.gddkia.gov.pl
-- Format: DATEX II v3.5 (AFI profile) web service
-- Access: **formal contract**
-- Finding: DATEX II not publicly open
+- Format (note only): DATEX II v3.5 (AFI profile) claimed
+- Access: **registration** required (plus a certificate)
+- Finding: account required; claimed DATEX II is not checked without access
 
 ### PT - Portugal
 
@@ -347,7 +357,7 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 - Mobi.e's chargers map: https://mobie.pt/en/charging/findachargingstation
 - Format: DATEX II v3
 - Access: **open API/download, no account**
-- Finding: meets the open DATEX II bar used in this repo
+- Finding: open DATEX II, but misses required infrastructure data (56 zero voltage/current values logged)
 
 #### Deployed chargers in the last 30 days
 
@@ -364,16 +374,16 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 ### SE - Sweden
 
 - NAP: https://trafficdata.se
-- Format: NOBIL API v3 JSON
-- Access: free API key
-- Finding: open-ish non-DATEX (same NOBIL family as NO)
+- Format (note only): NOBIL API v3 JSON (not DATEX II)
+- Access: **free API key**
+- Finding: API key required, so not open publication (same NOBIL family as NO)
 
 ### SI - Slovenia
 
 - NAP: https://nap.si
-- Format: DATEX II v3.6 / TPEG EMI (EV charging)
+- Format (note only): DATEX II v3.6 / TPEG EMI claimed (EV charging)
 - Access: **account registration**
-- Finding: DATEX II gated
+- Finding: account required; claimed DATEX II is not checked without access
 
 ### SK - Slovakia
 
@@ -388,7 +398,7 @@ Country notes below track **AFIR Art. 20 style access** for public EV charging d
 - **Current model:** no government replacement aggregate open dataset. Each public CPO must publish **reference + availability** data free of charge in a machine-readable form aligned with **OCPI** (no T&Cs barrier). Feeds are **per operator**, not one national DATEX/NAP XML
 - Operator feed lists / health: [OpenStreetMap UK EV open-data list](https://wiki.openstreetmap.org/wiki/EV_charge_points_in_the_United_Kingdom), [ChargerStatus feed health](https://www.chargerstatus.com/feed-health/)
 - Official statistics (aggregated, not a raw station dump): DfT EV charging statistics (often via Zapmap)
-- Finding: **no single open national DATEX/XML source** like PT/ES; UK is a **federated OCPI open-data** landscape after NCR closure
+- Finding: **no single open national DATEX/XML source** like PT/ES; after NCR closure the data sits in **per-operator OCPI** feeds
 
 ## Notes on Portugal
 
