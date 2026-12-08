@@ -1,1 +1,5 @@
 ChargerId,OperatorAbb,OperatorName,City,Lat,Lon
+FI*001*334661,001,Virta Global Finland,Pori,61.48978,21.795704
+FI*WLT*133,WLT,Wolttinen,Helsinki,60.2465,25.014801
+FI*WLT*142,WLT,Wolttinen,Helsinki,60.215215,25.099583
+FI*001*1724,001,Virta Global Finland,Vantaa,60.293671,24.96985
