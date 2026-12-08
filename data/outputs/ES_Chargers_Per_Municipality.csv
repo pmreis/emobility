@@ -1,15 +1,15 @@
 City,Qty
 Madrid,606
-Barcelona,586
+Barcelona,587
 Sevilla,209
 Palma,173
 València,168
 Murcia,128
 Zaragoza,126
 Málaga,119
-Alacant/Alicante,90
+Alacant/Alicante,91
 "Palmas de Gran Canaria, Las",84
-Valladolid,81
+Valladolid,82
 Vitoria-Gasteiz,80
 Granada,78
 Gijón,77
@@ -61,7 +61,7 @@ Getafe,33
 Girona,33
 Mogán,33
 Avilés,32
-Benidorm,31
+Benidorm,32
 Vilafranca del Penedès,31
 Badajoz,30
 Torrevieja,30
@@ -89,9 +89,9 @@ Finestrat,24
 San Sebastián de los Reyes,24
 Sant Lluís,24
 "Rozas de Madrid, Las",23
+Ciutadella de Menorca,22
 Cáceres,22
 Tudela,22
-Ciutadella de Menorca,21
 Palencia,21
 San Cristóbal de La Laguna,21
 Telde,21
@@ -209,7 +209,6 @@ Oleiros,11
 Olot,11
 Salt,11
 Santa Perpètua de Mogoda,11
-Tordesillas,11
 Xàbia/Jávea,11
 Abarán,10
 Alcalá de Guadaíra,10
@@ -239,6 +238,7 @@ San Fernando,10
 San Lorenzo de El Escorial,10
 San Vicente de la Barquera,10
 Tomelloso,10
+Tordesillas,10
 Xirivella,10
 Alcázar de San Juan,9
 Alp,9
