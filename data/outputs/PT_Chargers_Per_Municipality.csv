@@ -1,16 +1,16 @@
 City,Qty
-Lisboa,891
-Cascais,484
+Lisboa,900
+Cascais,485
 Porto,242
-Oeiras,194
-Vila Nova de Gaia,188
+Oeiras,195
+Vila Nova de Gaia,191
 Loulé,178
 Sintra,170
-Matosinhos,162
+Matosinhos,163
 Loures,148
 Braga,139
+Leiria,134
 Vila Franca de Xira,134
-Leiria,131
 Barreiro,124
 Guimarães,124
 Albufeira,121
@@ -19,21 +19,21 @@ Almada,118
 Viseu,110
 Montijo,104
 Amadora,94
-Torres Vedras,91
+Torres Vedras,92
 Moita,90
 Faro,83
 Santa Maria da Feira,82
+Maia,77
 Setúbal,76
 Seixal,74
-Maia,73
-Portimão,71
+Portimão,73
 Vila do Conde,69
 Grândola,68
 Aveiro,67
 Beja,65
 Viana do Castelo,65
 Évora,65
-Funchal,61
+Funchal,62
 Santarém,60
 Ovar,59
 Palmela,59
@@ -94,6 +94,7 @@ Tavira,24
 Azambuja,23
 Fafe,23
 Ponta Delgada,21
+Óbidos,21
 Abrantes,20
 Alenquer,20
 Oliveira de Azeméis,20
@@ -104,7 +105,6 @@ Portalegre,19
 Santa Cruz,19
 Tondela,19
 Vila Verde,19
-Óbidos,19
 Aljustrel,18
 Lourinhã,18
 Marco de Canaveses,18
@@ -182,6 +182,7 @@ Baião,7
 Chamusca,7
 Leça do Balio,7
 Manteigas,7
+Viana do Alentejo,7
 Vila Nova de Cerveira,7
 Vila Velha de Ródão,7
 Alijó,6
@@ -198,7 +199,6 @@ Sabugal,6
 São Brás de Alportel,6
 Telheiras,6
 Torre de Moncorvo,6
-Viana do Alentejo,6
 Vila Franca do Campo,6
 Vila Nova de Foz Côa,6
 Vila Nova de Paiva,6
@@ -284,6 +284,7 @@ Sobral de Monte Agraço,3
 Sobreda,3
 São João da Talha,3
 São Mamede de Infesta,3
+Tabuaço,3
 Vialonga,3
 Vieira do Minho,3
 Vila Cova da Lixa,3
@@ -331,7 +332,6 @@ Régua,2
 Sardoal,2
 São Bartolomeu Messines,2
 São Félix da Marinha,2
-Tabuaço,2
 Trancoso,2
 Valadares,2
 Velas,2
@@ -364,6 +364,7 @@ Massama,1
 Mação,1
 Mesão Frio,1
 Monforte,1
+Odeceixe,1
 Paredes de Coura,1
 Pevidem,1
 Pinheiro da Bemposta,1

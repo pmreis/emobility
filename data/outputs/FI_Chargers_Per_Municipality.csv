@@ -3,7 +3,7 @@ Helsinki,488
 Tampere,230
 Vantaa,199
 Espoo,172
-Turku,138
+Turku,139
 Kuopio,114
 Oulu,109
 Vaasa,86
@@ -11,18 +11,18 @@ Jyväskylä,84
 Hämeenlinna,81
 Rovaniemi,74
 Lappeenranta,72
+Kouvola,71
 Seinäjoki,71
-Kouvola,70
 Lahti,67
-Porvoo,64
+Porvoo,65
 Joensuu,63
 Pori,63
 Kotka,56
 Hyvinkää,49
 Rauma,49
 Mikkeli,47
-Järvenpää,45
 Kokkola,45
+Järvenpää,44
 Tuusula,43
 Forssa,36
 Imatra,36
@@ -125,7 +125,6 @@ Unknown,7
 Vuokatti,7
 Vääksy,7
 Ähtäri,7
-Aura,6
 Eurajoki,6
 Hartola,6
 Haukipudas,6
@@ -151,6 +150,7 @@ Vesilahti,6
 Vierumäki,6
 -,5
 Alajärvi,5
+Aura,5
 EURA,5
 Heinävesi,5
 Iittala,5
@@ -234,6 +234,7 @@ Kuru,3
 Kustavi,3
 Kälviä,3
 Kärsämäki,3
+LAITILA,3
 Lammi,3
 Lappi,3
 Liperi,3
@@ -288,7 +289,6 @@ Kuhmo,2
 Kuivaniemi,2
 Kurkimäki,2
 Kuusisto,2
-LAITILA,2
 Lappajärvi,2
 Leppävesi,2
 Loppi,2

@@ -1,26 +1,26 @@
 OperatorAbb,OperatorName,Total Power (kW)
-GLP,Galp Power OPC,188306
+GLP,Galp Power OPC,188866
 FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",180190
-HRZ,"Powerdot, S.A",172719
-EDP,EDP Comercial,159956
-CNT,"Modelo Continente Hipermercados, S.A.",77988
+HRZ,"Powerdot, S.A",172941
+EDP,EDP Comercial,161614
+CNT,"Modelo Continente Hipermercados, S.A.",78188
 ATL,"Atlante Infra Portugal, S.A",72585
 TSL,Tesla,49200
 IOY,IONITY GmbH,39100
-TRK,WOWPLUG,36235
-REP,REPSOL PORTUGUESA LDA,31758
-MOT,Mota-Engil Renewing,29624
+TRK,WOWPLUG,36587
+REP,REPSOL PORTUGUESA LDA,32528
+MOT,Mota-Engil Renewing,29804
 HLX,"Helexia II Energy Services, Lda.",26428
 PRI,"Prio.E Mobility Solutions, Lda",23022
 CPS,Cepsa Portuguesa Petroleos,21950
 GLG,Galpgeste,19946
-EPK,Telpark,12978
+EPK,Telpark,13038
+ENB,"Enable Mobility Solutions, S.A.",11310
 DTE,"DTE, Instalacoes Especiais",10251
 IBD,"Iberdrola Clientes Portugal, Unipessoal, Lda",10205
 MLT,Mobiletric,9682
 ZUP,"Grupo Easycharger, SL",9622
 VIA,"Via Verde Transição Energética, S.A.",9075
-ENB,"Enable Mobility Solutions, S.A.",8810
 REM,MOTA-ENGIL REMO CHARGING S.A,6100
 EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",4632
 ECI,ECOINSIDE,4498
@@ -28,7 +28,7 @@ MOO,Siva - Sociedade de Importação de Veículos Automóveis,3251
 SEG,SEGMA - Serviços de Engenharia Gestão e Manutenção Lda,2941
 ACC,"ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA",2380
 EVI,EVIO - Electrical Mobility,2277
-KLS,"Kilometer Low Cost II Serviços, SA",2195
+KLS,"Kilometer Low Cost II Serviços, SA",2239
 EVC,"EVCE POWER, LDA. / MOBISMART",2128
 EVP,"EVpower, Charging Solutions Lda",1949
 FAC,FactorENERGIA,1936
@@ -74,10 +74,10 @@ BRI,Brightcity S.A.,164
 EZU,Ezu Energia,154
 IVP,Intervilapraia,142
 SAR,"Superareosa Supermercados, Lda",142
+BBG,Morenergy,132
 KPM,"KPM Serviços de Engenheria, Unip Lda",122
 EPO,EPOCH,110
 SLX,SOLX,102
-BBG,Morenergy,88
 CON,"ConectaMais, Lda",88
 EMT,"Emobtec - Tec. Mobilidade Elétrica, unipessoal Lda",88
 INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",88
