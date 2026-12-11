@@ -1,4 +1,4 @@
 ChargerId,OperatorAbb,OperatorName,City,Lat,Lon
-FI*001*335168,001,Virta Global Finland,Kouvola,60.853767,26.708309
-FI*PLG*ab8495929a6ba010c2dbbaf785806009,PLG,Plugit Finland Oy,Mäntsälä,60.62784,25.311642
-FI*001*348367,001,Virta Global Finland,Kouvola,60.867687,26.687628
+FI*WLT*137,WLT,Wolttinen,Porvoo,60.392553,25.661108
+FI*WLT*337,WLT,Wolttinen,Porvoo,60.408577,25.685664
+FI*WLT*340,WLT,Wolttinen,Porvoo,60.391588,25.608538

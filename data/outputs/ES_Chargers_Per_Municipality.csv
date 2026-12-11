@@ -4,8 +4,8 @@ Barcelona,587
 Sevilla,209
 Palma,173
 València,168
-Murcia,128
-Zaragoza,126
+Murcia,132
+Zaragoza,127
 Málaga,119
 Alacant/Alicante,91
 "Palmas de Gran Canaria, Las",84
@@ -28,18 +28,18 @@ Burgos,48
 Majadahonda,48
 Cartagena,47
 Marratxí,45
+Marbella,44
 Antequera,43
 "Hospitalet de Llobregat, L'",43
-Marbella,43
 Albacete,42
 Lleida,42
 Santa Cruz de Tenerife,42
 Santander,42
+Toledo,42
 Castelló de la Plana/Castellón de la Plana,41
 Guadalajara,41
 León,41
 Salamanca,41
-Toledo,41
 "Coruña, A",40
 Logroño,40
 Sabadell,40
@@ -54,16 +54,17 @@ Alcorcón,36
 Coslada,36
 Manresa,35
 Pamplona/Iruña,35
+Girona,34
 Huelva,34
 Puerto del Rosario,34
 Fuenlabrada,33
 Getafe,33
-Girona,33
 Mogán,33
 Avilés,32
 Benidorm,32
 Vilafranca del Penedès,31
 Badajoz,30
+Sant Cugat del Vallès,30
 Torrevieja,30
 Dénia,29
 Lugo,29
@@ -71,7 +72,6 @@ Puerto de la Cruz,29
 Siero,29
 Torrejón de Ardoz,29
 Móstoles,28
-Sant Cugat del Vallès,28
 Ávila,28
 Alcoi/Alcoy,27
 Leganés,27
@@ -92,6 +92,7 @@ Sant Lluís,24
 Ciutadella de Menorca,22
 Cáceres,22
 Tudela,22
+Gandia,21
 Palencia,21
 San Cristóbal de La Laguna,21
 Telde,21
@@ -100,7 +101,6 @@ Torrent,21
 Derio,20
 "Ejido, El",20
 Galapagar,20
-Gandia,20
 Reus,20
 Vic,20
 Alfafar,19
@@ -207,6 +207,7 @@ Mairena del Alcor,11
 Nigrán,11
 Oleiros,11
 Olot,11
+Petrés,11
 Salt,11
 Santa Perpètua de Mogoda,11
 Xàbia/Jávea,11
@@ -230,7 +231,6 @@ Linares,10
 Mesas de Ibor,10
 Moixent/Mogente,10
 Mont-roig del Camp,10
-Petrés,10
 "Roca del Vallès, La",10
 Ronda,10
 Roquetas de Mar,10
@@ -368,6 +368,7 @@ Santa Marta de Tormes,7
 Santa Olalla del Cala,7
 Sueca,7
 Teulada,7
+Torreblanca,7
 Urretxu,7
 Valle de Elorz/Elortzibar,7
 "Vendrell, El",7
@@ -430,7 +431,6 @@ Sant Llorenç des Cardassar,6
 Sant Vicenç dels Horts,6
 Santa Lucía de Tirajana,6
 Sestao,6
-Torreblanca,6
 Torrelavega,6
 "Vall d'Uixó, la",6
 Vila-seca,6
@@ -512,6 +512,7 @@ Valdés,5
 "Vall de Boí, La",5
 Vera,5
 Verín,5
+Vilablareix,5
 Villaescusa,5
 Villamediana de Iregua,5
 Villanueva de Gállego,5
@@ -527,6 +528,7 @@ Alhendín,4
 Almazán,4
 "Almunia de Doña Godina, La",4
 Almuñécar,4
+Alovera,4
 "Alqueries, les/Alquerías del Niño Perdido",4
 Altable,4
 "Ametlla de Mar, L'",4
@@ -602,6 +604,7 @@ Palau-solità i Plegamans,4
 Pilar de la Horadada,4
 "Pla de Santa Maria, El",4
 "Pobla de Vallbona, la",4
+"Poble Nou de Benitatxell, el/Benitachell",4
 Ponts,4
 "Porriño, O",4
 Portugalete,4
@@ -628,7 +631,6 @@ Torquemada,4
 Torrequemada,4
 Turís,4
 Valtierra,4
-Vilablareix,4
 Vilalba,4
 Villafranca de los Barros,4
 Villalpando,4
@@ -655,7 +657,6 @@ Alhaurín el Grande,3
 Aliseda,3
 Almoines,3
 Almuradiel,3
-Alovera,3
 Altsasu/Alsasua,3
 Amer,3
 "Ampolla, L'",3
@@ -689,6 +690,7 @@ Brunete,3
 Bullas,3
 Buniel,3
 Burgo de Osma-Ciudad de Osma,3
+Cabana de Bergantiños,3
 Cabanillas del Campo,3
 Cabezón de la Sal,3
 Cabrillanes,3
@@ -810,7 +812,6 @@ Perales de Tajuña,3
 Peralta/Azkoien,3
 Piedrabuena,3
 "Pobla de Farnals, la",3
-"Poble Nou de Benitatxell, el/Benitachell",3
 "Poblets, els",3
 Polop,3
 Pozoblanco,3
@@ -957,7 +958,6 @@ Brión,2
 "Burgo de Ebro, El",2
 Busot,2
 Bédar,2
-Cabana de Bergantiños,2
 "Cabrera, La",2
 Calamocha,2
 Calanda,2
@@ -1351,6 +1351,7 @@ Bakio,1
 Balenyà,1
 Balones,1
 Balsareny,1
+Baltanás,1
 Bargas,1
 Barrado,1
 Barreiros,1
@@ -1395,6 +1396,7 @@ Berrioplano/Berriobeiti,1
 Bescanó,1
 Beteta,1
 Bidania-Goiatz,1
+Bielsa,1
 Biescas,1
 Bigues i Riells del Fai,1
 Biota,1
@@ -1947,6 +1949,7 @@ Sant Joan de Vilatorrada,1
 Sant Joan de les Abadesses,1
 Sant Joanet,1
 Sant Julià de Vilatorta,1
+Sant Martí de Centelles,1
 Sant Mateu,1
 Sant Pere Pescador,1
 Santa Bàrbara,1

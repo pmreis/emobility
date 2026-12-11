@@ -1,10 +1,10 @@
 OperatorAbb,OperatorName,Total Power (kW)
-ABC,ABC,447328
-PLG,Plugit Finland Oy,253934
+ABC,ABC,447218
+PLG,Plugit Finland Oy,257658
 KCH,K Auto Oy,239403
 001,Virta Global Finland,177792
 ST1,St1,135600
-NES,Neste Markkinointi Oy,121644
+NES,Neste Markkinointi Oy,122094
 REC,Recharge,107504
 TSL,Tesla,107140
 IOY,IONITY,62600
@@ -12,7 +12,7 @@ EPA,eParking,44848
 LDL,Lidl,25108
 HLN,Helen Oy,19256
 WTY,Wattery,13762
-WLT,Wolttinen,10922
+WLT,Wolttinen,10861
 AIM,Aimo Charge,10631
 FIN,Virta Global Finland,9745
 EVE,Evenli Oy,9051
