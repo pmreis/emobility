@@ -30,8 +30,8 @@ Portimão,73
 Vila do Conde,69
 Grândola,68
 Aveiro,67
+Santarém,66
 Beja,65
-Santarém,65
 Viana do Castelo,65
 Évora,65
 Funchal,62
@@ -41,7 +41,7 @@ Gondomar,56
 Null,56
 Castelo Branco,55
 Mafra,54
-Penafiel,53
+Penafiel,54
 Figueira da Foz,52
 Guarda,51
 Covilhã,48
@@ -58,9 +58,9 @@ Paredes,40
 Torres Novas,39
 Esposende,38
 Odivelas,38
+Ourém,38
 Pombal,38
 Santo Tirso,38
-Ourém,37
 Lagos,36
 Nazaré,36
 Barcelos,34
@@ -83,10 +83,10 @@ Lamego,27
 Marinha Grande,27
 Trofa,27
 Estarreja,26
+Paços de Ferreira,26
 Sesimbra,26
 Albergaria-a-Velha,25
 Lousada,25
-Paços de Ferreira,25
 Peniche,25
 Bragança,24
 Caminha,24
@@ -277,6 +277,7 @@ Povoação,3
 Quarteira,3
 Queluz,3
 Quinta do Conde,3
+Sabrosa,3
 Santa Marta de Penaguião,3
 Santana,3
 Santarem,3
@@ -373,7 +374,6 @@ Portel,1
 Porto Alto,1
 Pousada de Saramagos,1
 Póvoa de Santa Iria,1
-Sabrosa,1
 Santa Cruz das Flores,1
 Santa Mari a da Feira,1
 São Martinho do Porto,1
