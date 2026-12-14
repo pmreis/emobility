@@ -16,14 +16,14 @@ Kouvola,69
 Lahti,67
 Joensuu,63
 Pori,63
-Porvoo,62
+Porvoo,63
 Kotka,56
 Hyvinkää,49
 Rauma,49
 Mikkeli,47
 Kokkola,45
 Järvenpää,44
-Tuusula,43
+Tuusula,42
 Forssa,36
 Imatra,36
 Mäntsälä,34
@@ -74,13 +74,13 @@ Vihti,13
 Hamina,12
 Heinola,12
 Kitee,12
+Lapua,12
 Nakkila,12
 Orivesi,12
 Pyhäjärvi,12
 Ylivieska,12
 Harjavalta,11
 Kausala,11
-Lapua,11
 Loimaa,11
 Orimattila,11
 Ulvila,11
@@ -125,6 +125,7 @@ Unknown,7
 Vuokatti,7
 Vääksy,7
 Ähtäri,7
+Aura,6
 Eurajoki,6
 Hartola,6
 Haukipudas,6
@@ -150,7 +151,6 @@ Vesilahti,6
 Vierumäki,6
 -,5
 Alajärvi,5
-Aura,5
 EURA,5
 Heinävesi,5
 Iittala,5
