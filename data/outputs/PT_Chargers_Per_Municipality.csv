@@ -7,10 +7,10 @@ Vila Nova de Gaia,191
 Loulé,178
 Sintra,170
 Matosinhos,163
-Loures,148
+Loures,147
 Braga,143
+Vila Franca de Xira,136
 Leiria,134
-Vila Franca de Xira,134
 Barreiro,124
 Guimarães,124
 Albufeira,122
@@ -26,7 +26,7 @@ Santa Maria da Feira,82
 Maia,77
 Setúbal,76
 Seixal,74
-Portimão,73
+Portimão,72
 Vila do Conde,69
 Grândola,68
 Aveiro,67
@@ -38,26 +38,26 @@ Funchal,62
 Ovar,59
 Palmela,59
 Gondomar,56
-Null,56
 Castelo Branco,55
+Null,55
 Mafra,54
 Penafiel,54
 Figueira da Foz,52
 Guarda,51
+São João da Madeira,49
 Covilhã,48
 Valongo,47
 Vila Real,47
-São João da Madeira,46
-Caldas da Rainha,45
-Mealhada,44
+Caldas da Rainha,46
+Mealhada,45
 Vila Nova de Famalicão,44
 Alcobaça,42
 Tomar,42
 Olhão,40
 Paredes,40
+Esposende,39
+Odivelas,39
 Torres Novas,39
-Esposende,38
-Odivelas,38
 Ourém,38
 Pombal,38
 Santo Tirso,38
@@ -66,14 +66,14 @@ Nazaré,36
 Barcelos,34
 Águeda,34
 Alcochete,33
-Póvoa de Varzim,32
+Póvoa de Varzim,33
 Silves,32
 Cantanhede,31
 Chaves,31
 Felgueiras,31
+Ponte de Lima,31
 Ílhavo,31
 Fundão,30
-Ponte de Lima,30
 "Lagoa, Faro",29
 Vila Real de Santo António,29
 Alcácer do Sal,28
@@ -81,10 +81,10 @@ Amarante,28
 Anadia,27
 Lamego,27
 Marinha Grande,27
+Sesimbra,27
 Trofa,27
 Estarreja,26
 Paços de Ferreira,26
-Sesimbra,26
 Albergaria-a-Velha,25
 Lousada,25
 Peniche,25
@@ -152,6 +152,7 @@ Cinfães,10
 Idanha-a-Nova,10
 Montemor-o-Velho,10
 Nelas,10
+Odemira,10
 Reguengos de Monsaraz,10
 Tábua,10
 Valença,10
@@ -160,7 +161,6 @@ Entroncamento,9
 Miranda do Corvo,9
 Miranda do Douro,9
 Moimenta da Beira,9
-Odemira,9
 Oliveira de Frades,9
 Proença-a-Nova,9
 Sertã,9
@@ -273,6 +273,7 @@ Mértola,3
 Ourem,3
 Pedrógão Grande,3
 Penela,3
+Pinhal Novo,3
 Povoação,3
 Quarteira,3
 Queluz,3
@@ -297,6 +298,7 @@ Alhos Vedros,2
 Aroeira,2
 Boticas,2
 Bucelas,2
+Cacia,2
 Cacém,2
 Cadaval,2
 "Calheta, Azores",2
@@ -327,7 +329,6 @@ Pampilhosa da Serra,2
 Parede,2
 Penamacor,2
 Penedono,2
-Pinhal Novo,2
 Pinhel,2
 Régua,2
 Sardoal,2
@@ -373,10 +374,10 @@ Ponta do Sol,1
 Portel,1
 Porto Alto,1
 Pousada de Saramagos,1
+Povoa Santa Iria,1
 Póvoa de Santa Iria,1
 Santa Cruz das Flores,1
 Santa Mari a da Feira,1
-São Martinho do Porto,1
 São Pedro da Cova,1
 São Roque do Pico,1
 Vila Nova de Gais,1

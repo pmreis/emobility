@@ -1,8 +1,8 @@
 City,Qty
-Helsinki,488
+Helsinki,487
 Tampere,230
-Vantaa,201
-Espoo,172
+Vantaa,200
+Espoo,171
 Turku,139
 Kuopio,114
 Oulu,109
@@ -149,6 +149,7 @@ Toholampi,6
 UNKNOWN,6
 Vesilahti,6
 Vierumäki,6
+Viitasaari,6
 -,5
 Alajärvi,5
 EURA,5
@@ -180,7 +181,6 @@ Taivalkoski,5
 Tammela,5
 Tervola,5
 Tohmajärvi,5
-Viitasaari,5
 Akaa,4
 Enontekiö,4
 Eura,4
