@@ -8,7 +8,7 @@ Murcia,133
 Zaragoza,127
 Málaga,119
 Alacant/Alicante,91
-"Palmas de Gran Canaria, Las",84
+"Palmas de Gran Canaria, Las",88
 Valladolid,82
 Vitoria-Gasteiz,80
 Granada,78
@@ -56,10 +56,10 @@ Manresa,35
 Pamplona/Iruña,35
 Girona,34
 Huelva,34
+Mogán,34
 Puerto del Rosario,34
 Fuenlabrada,33
 Getafe,33
-Mogán,33
 Avilés,32
 Benidorm,32
 Vilafranca del Penedès,31
@@ -88,6 +88,7 @@ Figueres,24
 Finestrat,24
 San Sebastián de los Reyes,24
 Sant Lluís,24
+Telde,24
 "Rozas de Madrid, Las",23
 Ciutadella de Menorca,22
 Cáceres,22
@@ -95,7 +96,6 @@ Tudela,22
 Gandia,21
 Palencia,21
 San Cristóbal de La Laguna,21
-Telde,21
 Torrent,21
 "Castell d´Aro, Platja d´Aro i s´Agaró",20
 Derio,20
@@ -363,6 +363,7 @@ Sallent,7
 Sant Andreu de la Barca,7
 Sant Feliu de Buixalleu,7
 Sant Josep de sa Talaia,7
+Santa Lucía de Tirajana,7
 Santa Margalida,7
 Santa Marta de Tormes,7
 Santa Olalla del Cala,7
@@ -429,7 +430,6 @@ Sant Feliu de Llobregat,6
 Sant Fruitós de Bages,6
 Sant Llorenç des Cardassar,6
 Sant Vicenç dels Horts,6
-Santa Lucía de Tirajana,6
 Sestao,6
 Torrelavega,6
 "Vall d'Uixó, la",6
@@ -1178,6 +1178,7 @@ Sóller,2
 Tabernas,2
 Taboada,2
 Teià,2
+Tejeda,2
 Teresa de Cofrentes,2
 Teror,2
 Tiana,2
@@ -2001,7 +2002,6 @@ Tarazona,1
 Tarifa,1
 Tavernes Blanques,1
 Tegueste,1
-Tejeda,1
 Tembleque,1
 Teo,1
 Teverga,1
