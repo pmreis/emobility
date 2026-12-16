@@ -1,5 +1,16 @@
 ChargerId,OperatorAbb,OperatorName,City,Lat,Lon
-PTM-00026,MOO,Siva - Sociedade de Importação de Veículos Automóveis,Portimão,37.137596,-8.5547695
-LRS-00152,MOO,Siva - Sociedade de Importação de Veículos Automóveis,Loures,38.83831,-9.16542
-CNT-ON03PR0027,CNT,"Modelo Continente Hipermercados, S.A.",Null,23.184023,-81.190186
-CNT-6874PR0001,CNT,"Modelo Continente Hipermercados, S.A.",São Martinho do Porto,39.50286,-9.128509
+AZB-00016,MOO,Siva - Sociedade de Importação de Veículos Automóveis,Azambuja,39.05011,-8.914236
+VNG-00073,EDP,EDP Comercial,Vila Nova de Gaia,41.10096,-8.598779
+AZB-00021,MOO,Siva - Sociedade de Importação de Veículos Automóveis,Azambuja,39.05011,-8.914236
+CNT-0001PL0002,CNT,"Modelo Continente Hipermercados, S.A.",Matosinhos,41.182693,-8.658268
+CNT-0001PL0003,CNT,"Modelo Continente Hipermercados, S.A.",Matosinhos,41.182693,-8.658268
+CNT-E071PL0002,CNT,"Modelo Continente Hipermercados, S.A.",Null,40.182636,-64.713554
+CNT-E071PL0003,CNT,"Modelo Continente Hipermercados, S.A.",Null,40.182636,-64.713554
+CNT-E071PL0004,CNT,"Modelo Continente Hipermercados, S.A.",Null,32.325184,-64.713554
+CNT-E071PL0006,CNT,"Modelo Continente Hipermercados, S.A.",Null,32.325184,-64.713554
+CNT-E071PL0007,CNT,"Modelo Continente Hipermercados, S.A.",Null,32.325184,-64.713554
+CNT-E071PL0008,CNT,"Modelo Continente Hipermercados, S.A.",Null,32.325184,-64.713554
+CNT-E071PL0009,CNT,"Modelo Continente Hipermercados, S.A.",Null,32.325184,-64.713554
+CNT-E071PL0010,CNT,"Modelo Continente Hipermercados, S.A.",Null,32.325184,-64.713554
+CNT-E071PL0011,CNT,"Modelo Continente Hipermercados, S.A.",Null,32.325184,-64.713554
+CNT-E071PL0012,CNT,"Modelo Continente Hipermercados, S.A.",Null,32.325184,-64.713554

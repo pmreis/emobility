@@ -1,12 +1,12 @@
 City,Qty
 Lisboa,900
-Cascais,485
+Cascais,486
 Porto,242
 Oeiras,195
-Vila Nova de Gaia,191
+Vila Nova de Gaia,190
 Loulé,178
 Sintra,170
-Matosinhos,163
+Matosinhos,161
 Loures,147
 Braga,143
 Vila Franca de Xira,136
@@ -39,7 +39,6 @@ Ovar,59
 Palmela,59
 Gondomar,56
 Castelo Branco,55
-Null,55
 Mafra,54
 Penafiel,54
 Figueira da Foz,52
@@ -49,6 +48,7 @@ Covilhã,48
 Valongo,47
 Vila Real,47
 Caldas da Rainha,46
+Null,46
 Mealhada,45
 Vila Nova de Famalicão,44
 Alcobaça,42
@@ -91,8 +91,8 @@ Peniche,25
 Bragança,24
 Caminha,24
 Tavira,24
-Azambuja,23
 Fafe,23
+Azambuja,21
 Ponta Delgada,21
 Óbidos,21
 Abrantes,20
