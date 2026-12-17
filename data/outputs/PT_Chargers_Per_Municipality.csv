@@ -1,62 +1,61 @@
 City,Qty
-Lisboa,900
+Lisboa,906
 Cascais,486
-Porto,242
+Porto,239
 Oeiras,195
-Vila Nova de Gaia,190
+Vila Nova de Gaia,191
 Loulé,178
-Sintra,170
-Matosinhos,161
-Loures,147
-Braga,143
-Vila Franca de Xira,136
+Sintra,171
+Matosinhos,163
+Loures,148
+Braga,142
+Vila Franca de Xira,137
 Leiria,134
+Albufeira,126
 Barreiro,124
 Guimarães,124
-Albufeira,122
+Almada,121
 Coimbra,120
-Almada,118
-Viseu,110
+Viseu,112
 Montijo,104
 Amadora,94
-Torres Vedras,92
+Torres Vedras,93
 Moita,90
 Faro,83
 Santa Maria da Feira,82
-Maia,77
 Setúbal,76
-Seixal,74
-Portimão,72
+Maia,75
+Portimão,74
+Seixal,73
+Grândola,70
 Vila do Conde,69
-Grândola,68
+Évora,68
 Aveiro,67
 Santarém,66
 Beja,65
 Viana do Castelo,65
-Évora,65
 Funchal,62
+Palmela,60
 Ovar,59
-Palmela,59
-Gondomar,56
 Castelo Branco,55
+Gondomar,55
 Mafra,54
 Penafiel,54
 Figueira da Foz,52
 Guarda,51
-São João da Madeira,49
-Covilhã,48
+Covilhã,49
 Valongo,47
 Vila Real,47
-Caldas da Rainha,46
-Null,46
+São João da Madeira,46
+Caldas da Rainha,45
 Mealhada,45
-Vila Nova de Famalicão,44
-Alcobaça,42
+Vila Nova de Famalicão,45
+Alcobaça,44
 Tomar,42
+Odivelas,41
 Olhão,40
 Paredes,40
 Esposende,39
-Odivelas,39
 Torres Novas,39
 Ourém,38
 Pombal,38
@@ -66,7 +65,7 @@ Nazaré,36
 Barcelos,34
 Águeda,34
 Alcochete,33
-Póvoa de Varzim,33
+Póvoa de Varzim,32
 Silves,32
 Cantanhede,31
 Chaves,31
@@ -79,24 +78,25 @@ Vila Real de Santo António,29
 Alcácer do Sal,28
 Amarante,28
 Anadia,27
+Estarreja,27
 Lamego,27
+Lousada,27
 Marinha Grande,27
 Sesimbra,27
 Trofa,27
-Estarreja,26
+Fafe,26
 Paços de Ferreira,26
+Peniche,26
 Albergaria-a-Velha,25
-Lousada,25
-Peniche,25
 Bragança,24
 Caminha,24
 Tavira,24
-Fafe,23
+Null,23
+Alenquer,21
 Azambuja,21
 Ponta Delgada,21
 Óbidos,21
 Abrantes,20
-Alenquer,20
 Oliveira de Azeméis,20
 Estremoz,19
 Mangualde,19
@@ -144,7 +144,6 @@ Espinho,11
 Mirandela,11
 Monção,11
 Ponte de Sôr,11
-Póvoa de Lanhoso,11
 Santa Comba Dão,11
 Terras de Bouro,11
 Cabeceiras de Basto,10
@@ -174,6 +173,7 @@ Mira,8
 Ourique,8
 Penacova,8
 Praia da Vitória,8
+Póvoa de Lanhoso,8
 Serpa,8
 Sátão,8
 São Vicente,8
@@ -182,6 +182,7 @@ Baião,7
 Chamusca,7
 Leça do Balio,7
 Manteigas,7
+São Brás de Alportel,7
 Viana do Alentejo,7
 Vila Nova de Cerveira,7
 Vila Velha de Ródão,7
@@ -196,7 +197,6 @@ Golegã,6
 Murtosa,6
 Penalva do Castelo,6
 Sabugal,6
-São Brás de Alportel,6
 Telheiras,6
 Torre de Moncorvo,6
 Vila Franca do Campo,6
@@ -265,7 +265,6 @@ Figueiró dos Vinhos,3
 Fátima,3
 Góis,3
 Ilhavo,3
-Massamá,3
 Mem Martins,3
 Montelavar,3
 Mora,3
@@ -273,7 +272,6 @@ Mértola,3
 Ourem,3
 Pedrógão Grande,3
 Penela,3
-Pinhal Novo,3
 Povoação,3
 Quarteira,3
 Queluz,3
@@ -298,7 +296,6 @@ Alhos Vedros,2
 Aroeira,2
 Boticas,2
 Bucelas,2
-Cacia,2
 Cacém,2
 Cadaval,2
 "Calheta, Azores",2
@@ -317,6 +314,7 @@ Grijó,2
 Guia,2
 Lavra,2
 Malveira,2
+Massamá,2
 Montemor-O-Velho,2
 Mourão,2
 Mozelos,2
@@ -329,6 +327,7 @@ Pampilhosa da Serra,2
 Parede,2
 Penamacor,2
 Penedono,2
+Pinhal Novo,2
 Pinhel,2
 Régua,2
 Sardoal,2
@@ -343,10 +342,9 @@ Alandroal,1
 Alcains,1
 Algueirão-Mem Martins,1
 Almancil,1
-Arroja,1
 Arronches,1
 Barrancos,1
-Canas de Senhorim,1
+Cacia,1
 Carvalhos,1
 Cesar,1
 Colares,1
@@ -358,7 +356,6 @@ Fronteira,1
 Gavião,1
 Lajes das Flores,1
 Lajes do Pico,1
-Laranjeiro,1
 Madalena,1
 Marinhais,1
 Marrazes,1

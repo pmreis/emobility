@@ -1,14 +1,14 @@
 OperatorAbb,OperatorName,Total Power (kW)
-GRG,Grupo Galp (GLP+GLG+MLT),219270
-FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",182690
+GRG,Grupo Galp (GLP+GLG+MLT),220074
+FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",183690
 HRZ,"Powerdot, S.A",174385
-EDP,EDP Comercial,162432
-CNT,"Modelo Continente Hipermercados, S.A.",79234
-ATL,"Atlante Infra Portugal, S.A",72585
+EDP,EDP Comercial,162344
+CNT,"Modelo Continente Hipermercados, S.A.",80037
+ATL,"Atlante Infra Portugal, S.A",72535
 TSL,Tesla,52200
 IOY,IONITY GmbH,41200
 TRK,WOWPLUG,36587
-MOT,Mota-Engil Renewing,30404
+MOT,Mota-Engil Renewing,30584
 REP,REPSOL PORTUGUESA LDA,30132
 HLX,"Helexia II Energy Services, Lda.",26728
 PRI,"Prio.E Mobility Solutions, Lda",23322
@@ -19,7 +19,7 @@ DTE,"DTE, Instalacoes Especiais",10251
 IBD,"Iberdrola Clientes Portugal, Unipessoal, Lda",10205
 ZUP,"Grupo Easycharger, SL",9622
 VIA,"Via Verde Transição Energética, S.A.",9075
-REM,MOTA-ENGIL REMO CHARGING S.A,6100
+REM,MOTA-ENGIL REMO CHARGING S.A,6400
 EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",4632
 ECI,ECOINSIDE,4542
 MOO,Siva - Sociedade de Importação de Veículos Automóveis,3511
@@ -38,8 +38,8 @@ PLG,"e-Plug, Lda",1154
 LOG,uCharge,1141
 VEI,Veimonte Lda,1122
 HEX,"HEXAGONAL OCEAN, LDA",1092
+LUZ,"LUSIADAENERGIA, S.A.",782
 HGP,"High Green Power, Unipessoal Lda.",756
-LUZ,"LUSIADAENERGIA, S.A.",738
 GLD,Gold Energy,613
 CIR,"Circuitos Energy Solutions, Lda.",604
 ALF,Alfa Energia,586
