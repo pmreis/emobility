@@ -1,21 +1,21 @@
 City,Qty
-Lisboa,906
+Lisboa,907
 Cascais,486
 Porto,239
 Oeiras,195
 Vila Nova de Gaia,191
 Loulé,178
 Sintra,171
-Matosinhos,163
-Loures,148
-Braga,142
+Matosinhos,165
+Loures,150
+Braga,143
 Vila Franca de Xira,137
 Leiria,134
-Albufeira,126
+Albufeira,131
 Barreiro,124
 Guimarães,124
 Almada,121
-Coimbra,120
+Coimbra,118
 Viseu,112
 Montijo,104
 Amadora,94
@@ -28,18 +28,18 @@ Maia,75
 Portimão,74
 Seixal,73
 Grândola,70
+Santarém,69
 Vila do Conde,69
 Évora,68
 Aveiro,67
-Santarém,66
 Beja,65
 Viana do Castelo,65
 Funchal,62
 Palmela,60
 Ovar,59
+Mafra,56
 Castelo Branco,55
 Gondomar,55
-Mafra,54
 Penafiel,54
 Figueira da Foz,52
 Guarda,51
@@ -55,8 +55,8 @@ Tomar,42
 Odivelas,41
 Olhão,40
 Paredes,40
+Torres Novas,40
 Esposende,39
-Torres Novas,39
 Ourém,38
 Pombal,38
 Santo Tirso,38
@@ -73,6 +73,7 @@ Felgueiras,31
 Ponte de Lima,31
 Ílhavo,31
 Fundão,30
+Sesimbra,30
 "Lagoa, Faro",29
 Vila Real de Santo António,29
 Alcácer do Sal,28
@@ -82,25 +83,24 @@ Estarreja,27
 Lamego,27
 Lousada,27
 Marinha Grande,27
-Sesimbra,27
+Peniche,27
 Trofa,27
 Fafe,26
 Paços de Ferreira,26
-Peniche,26
 Albergaria-a-Velha,25
 Bragança,24
 Caminha,24
 Tavira,24
-Null,23
+Azambuja,23
 Alenquer,21
-Azambuja,21
+Null,21
+Oliveira do Bairro,21
 Ponta Delgada,21
 Óbidos,21
 Abrantes,20
 Oliveira de Azeméis,20
 Estremoz,19
 Mangualde,19
-Oliveira do Bairro,19
 Portalegre,19
 Santa Cruz,19
 Tondela,19
@@ -156,6 +156,7 @@ Reguengos de Monsaraz,10
 Tábua,10
 Valença,10
 Almeirim,9
+Celorico da Beira,9
 Entroncamento,9
 Miranda do Corvo,9
 Miranda do Douro,9
@@ -165,7 +166,6 @@ Proença-a-Nova,9
 Sertã,9
 Alter do Chão,8
 Carregal do Sal,8
-Celorico da Beira,8
 Celorico de Basto,8
 Coruche,8
 Horta,8
@@ -275,7 +275,6 @@ Penela,3
 Povoação,3
 Quarteira,3
 Queluz,3
-Quinta do Conde,3
 Sabrosa,3
 Santa Marta de Penaguião,3
 Santana,3
@@ -373,6 +372,7 @@ Porto Alto,1
 Pousada de Saramagos,1
 Povoa Santa Iria,1
 Póvoa de Santa Iria,1
+Rio Tinto,1
 Santa Cruz das Flores,1
 Santa Mari a da Feira,1
 São Pedro da Cova,1

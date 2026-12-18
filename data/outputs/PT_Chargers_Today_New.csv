@@ -1,41 +1,21 @@
 ChargerId,OperatorAbb,OperatorName,City,Lat,Lon
-ABF-00211,GLP,Galp Power OPC,Albufeira,37.094315,-8.318271
-ABF-00212,GLP,Galp Power OPC,Albufeira,37.094315,-8.318271
-ABF-00213,GLP,Galp Power OPC,Albufeira,37.094315,-8.318271
-ABF-00217,LUZ,"LUSIADAENERGIA, S.A.",Albufeira,37.086697,-8.224525
-CNT-0217PR0003,CNT,"Modelo Continente Hipermercados, S.A.",Évora,38.63499,-7.921971
-CNT-0217PR0004,CNT,"Modelo Continente Hipermercados, S.A.",Évora,38.63499,-7.921971
-CNT-0217PR0006,CNT,"Modelo Continente Hipermercados, S.A.",Évora,38.63499,-7.921971
-CNT-0240PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Vila Franca de Xira,38.977417,-8.977741
-CNT-0271PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Odivelas,38.80254,-9.197537
-CNT-0273PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Lousada,41.27946,-8.284138
-CNT-0273PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Lousada,41.27946,-8.284138
-CNT-0283PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Grândola,38.300083,-8.567313
-CNT-0283PR0003,CNT,"Modelo Continente Hipermercados, S.A.",Grândola,38.300083,-8.567313
-CNT-0461PR0004,CNT,"Modelo Continente Hipermercados, S.A.",Loures,38.920155,-9.178482
-CNT-1392PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Peniche,39.44237,-9.410598
-CNT-1415PR0003,CNT,"Modelo Continente Hipermercados, S.A.",Lisboa,38.88892,-9.307153
-CNT-1415PR0004,CNT,"Modelo Continente Hipermercados, S.A.",Lisboa,38.88892,-9.307153
-CNT-1620PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Alcobaça,39.474197,-8.974012
-CNT-1620PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Alcobaça,39.474197,-8.974012
-CNT-3387PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Alenquer,39.103035,-9.00817
-CNT-3473PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Lisboa,38.779045,-9.270048
-CNT-3473PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Lisboa,38.779045,-9.270048
-CNT-3473PR0003,CNT,"Modelo Continente Hipermercados, S.A.",Lisboa,38.779045,-9.270048
-CNT-4246PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Estarreja,40.77302,-8.571176
-CNT-5743PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Viseu,40.509632,-7.892889
-CNT-5749PL0001,CNT,"Modelo Continente Hipermercados, S.A.",São Brás de Alportel,37.182964,-7.886702
-CNT-8442PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Vila Nova de Famalicão,41.424427,-8.434922
-CNT-8736PR0001,CNT,"Modelo Continente Hipermercados, S.A.",Vila Nova de Gaia,41.066982,-8.575736
-CNT-9587PL0001,CNT,"Modelo Continente Hipermercados, S.A.",Sintra,38.756123,-9.253196
-CVL-00066,REM,MOTA-ENGIL REMO CHARGING S.A,Covilhã,40.266136,-7.624504
-FAF-00027,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Fafe,41.45272,-8.189566
-FAF-00028,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Fafe,41.45272,-8.189566
-FAF-00029,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Fafe,41.45272,-8.189566
-MTS-00216,GLP,Galp Power OPC,Matosinhos,41.183353,-8.661408
-MTS-00217,GLP,Galp Power OPC,Matosinhos,41.184273,-8.66386
-PTM-00092,GLP,Galp Power OPC,Portimão,37.19723,-8.568019
-PTM-00093,GLP,Galp Power OPC,Portimão,37.19723,-8.568019
-PTM-00094,GLP,Galp Power OPC,Portimão,37.19723,-8.568019
-PVZ-00051,GLP,Galp Power OPC,Póvoa de Varzim,41.38893,-8.76362
-TVD-00057,MOT,Mota-Engil Renewing,Torres Vedras,39.08122,-9.16082
+5d5e47d0-3f5c-41c7-ba6d-d1abae061aba,TSL,Tesla,Rio Tinto,41.175446,-8.565721
+ABF-00209,GLP,Galp Power OPC,Albufeira,37.07807,-8.28064
+ABF-00210,GLP,Galp Power OPC,Albufeira,37.07807,-8.28064
+ABF-00214,GLP,Galp Power OPC,Albufeira,37.093876,-8.321653
+ABF-00215,GLP,Galp Power OPC,Albufeira,37.093876,-8.321653
+ABF-00216,GLP,Galp Power OPC,Albufeira,37.093876,-8.321653
+AZB-00034,REP,REPSOL PORTUGUESA LDA,Azambuja,39.155495,-8.912158
+AZB-00035,REP,REPSOL PORTUGUESA LDA,Azambuja,39.155495,-8.912158
+BRG-00181,EDP,EDP Comercial,Braga,41.565845,-8.443315
+CLB-00012,KLS,"Kilometer Low Cost II Serviços, SA",Celorico da Beira,40.626175,-7.4024677
+CNT-1392PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Peniche,39.36777,-9.383802
+LRS-00164,MOT,Mota-Engil Renewing,Loures,38.78045,-9.107987
+LRS-00166,MOT,Mota-Engil Renewing,Loures,38.785805,-9.1141
+MFR-00066,MOT,Mota-Engil Renewing,Mafra,38.944054,-9.351784
+MFR-00069,MOT,Mota-Engil Renewing,Mafra,38.938694,-9.327188
+OBR-00023,ATL,"Atlante Infra Portugal, S.A",Oliveira do Bairro,40.535545,-8.604234
+OBR-00024,ATL,"Atlante Infra Portugal, S.A",Oliveira do Bairro,40.535545,-8.604234
+STR-00087,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Santarém,39.257584,-8.701349
+STR-00088,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Santarém,39.257584,-8.701349
+STR-00089,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Santarém,39.257584,-8.701349

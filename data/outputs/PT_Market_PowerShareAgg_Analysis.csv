@@ -1,15 +1,15 @@
 OperatorAbb,OperatorName,Total Power (kW)
-GRG,Grupo Galp (GLP+GLG+MLT),220074
-FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",183690
+GRG,Grupo Galp (GLP+GLG+MLT),220206
+FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",186090
 HRZ,"Powerdot, S.A",174385
-EDP,EDP Comercial,162344
-CNT,"Modelo Continente Hipermercados, S.A.",80037
-ATL,"Atlante Infra Portugal, S.A",72535
-TSL,Tesla,52200
+EDP,EDP Comercial,163014
+CNT,"Modelo Continente Hipermercados, S.A.",80402
+ATL,"Atlante Infra Portugal, S.A",72779
+TSL,Tesla,55950
 IOY,IONITY GmbH,41200
 TRK,WOWPLUG,36587
-MOT,Mota-Engil Renewing,30584
-REP,REPSOL PORTUGUESA LDA,30132
+MOT,Mota-Engil Renewing,30760
+REP,REPSOL PORTUGUESA LDA,30652
 HLX,"Helexia II Energy Services, Lda.",26728
 PRI,"Prio.E Mobility Solutions, Lda",23322
 CPS,Cepsa Portuguesa Petroleos,21950
@@ -26,7 +26,7 @@ MOO,Siva - Sociedade de Importação de Veículos Automóveis,3511
 SEG,SEGMA - Serviços de Engenharia Gestão e Manutenção Lda,2941
 ACC,"ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA",2402
 EVI,EVIO - Electrical Mobility,2277
-KLS,"Kilometer Low Cost II Serviços, SA",2269
+KLS,"Kilometer Low Cost II Serviços, SA",2277
 EVC,"EVCE POWER, LDA. / MOBISMART",2128
 EVP,"EVpower, Charging Solutions Lda",1949
 FAC,FactorENERGIA,1936
@@ -65,9 +65,9 @@ BLU,"Bluecharge, Lda",220
 EGR,"Green Evolut, LDA",220
 MOA,"MOBI A - Mobilidade e Ambiente, Lda",220
 GSF,"GASFOMENTO - Sistemas e Instalações de Gás, S.A.",219
+EZC,"EZ - CHARG3, Lda",187
 IMG,"Image4all - Eficiência Energética, Comunicação e Imagem",187
 NEU,"Neureifen - Electric Mobility, Lda",176
-EZC,"EZ - CHARG3, Lda",165
 BRI,Brightcity S.A.,164
 EZU,Ezu Energia,154
 IVP,Intervilapraia,142
