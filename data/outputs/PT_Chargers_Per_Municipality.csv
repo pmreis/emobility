@@ -1,12 +1,12 @@
 City,Qty
-Lisboa,907
+Lisboa,908
 Cascais,486
-Porto,239
+Porto,238
 Oeiras,195
-Vila Nova de Gaia,191
-Loulé,178
+Vila Nova de Gaia,192
+Loulé,179
 Sintra,171
-Matosinhos,165
+Matosinhos,160
 Loures,150
 Braga,143
 Vila Franca de Xira,137
@@ -19,7 +19,7 @@ Coimbra,118
 Viseu,112
 Montijo,104
 Amadora,94
-Torres Vedras,93
+Torres Vedras,94
 Moita,90
 Faro,83
 Santa Maria da Feira,82
@@ -37,17 +37,17 @@ Viana do Castelo,65
 Funchal,62
 Palmela,60
 Ovar,59
-Mafra,56
+Mafra,58
+Gondomar,56
 Castelo Branco,55
-Gondomar,55
 Penafiel,54
-Figueira da Foz,52
+Figueira da Foz,53
 Guarda,51
 Covilhã,49
+Caldas da Rainha,48
 Valongo,47
 Vila Real,47
 São João da Madeira,46
-Caldas da Rainha,45
 Mealhada,45
 Vila Nova de Famalicão,45
 Alcobaça,44
@@ -57,19 +57,19 @@ Olhão,40
 Paredes,40
 Torres Novas,40
 Esposende,39
+Santo Tirso,39
 Ourém,38
 Pombal,38
-Santo Tirso,38
 Lagos,36
 Nazaré,36
 Barcelos,34
 Águeda,34
 Alcochete,33
+Felgueiras,32
 Póvoa de Varzim,32
 Silves,32
 Cantanhede,31
 Chaves,31
-Felgueiras,31
 Ponte de Lima,31
 Ílhavo,31
 Fundão,30
@@ -122,6 +122,7 @@ Lousã,14
 Montemor-o-Novo,14
 Peso da Régua,14
 Porto de Mós,14
+São Pedro do Sul,14
 Vale de Cambra,14
 Almeida,13
 Angra do Heroísmo,13
@@ -130,7 +131,6 @@ Castro Marim,13
 Elvas,13
 Porto Santo,13
 Sines,13
-São Pedro do Sul,13
 Vendas Novas,13
 Vila Viçosa,13
 Vila do Bispo,13
@@ -144,6 +144,7 @@ Espinho,11
 Mirandela,11
 Monção,11
 Ponte de Sôr,11
+Póvoa de Lanhoso,11
 Santa Comba Dão,11
 Terras de Bouro,11
 Cabeceiras de Basto,10
@@ -173,7 +174,6 @@ Mira,8
 Ourique,8
 Penacova,8
 Praia da Vitória,8
-Póvoa de Lanhoso,8
 Serpa,8
 Sátão,8
 São Vicente,8
@@ -263,6 +263,7 @@ Esmoriz,3
 Ferreira do Alentejo,3
 Figueiró dos Vinhos,3
 Fátima,3
+Gavião,3
 Góis,3
 Ilhavo,3
 Mem Martins,3
@@ -280,7 +281,6 @@ Santa Marta de Penaguião,3
 Santana,3
 Santarem,3
 Sobral de Monte Agraço,3
-Sobreda,3
 São João da Talha,3
 São Mamede de Infesta,3
 Tabuaço,3
@@ -301,7 +301,6 @@ Cadaval,2
 Cancela,2
 Castanheira de Pêra,2
 Castro Daire,2
-Charneca de Caparica,2
 Constância,2
 Cuba,2
 Estoril,2
@@ -352,7 +351,6 @@ Corvo,1
 Delães,1
 Fornos de Algodres,1
 Fronteira,1
-Gavião,1
 Lajes das Flores,1
 Lajes do Pico,1
 Madalena,1
@@ -375,6 +373,7 @@ Póvoa de Santa Iria,1
 Rio Tinto,1
 Santa Cruz das Flores,1
 Santa Mari a da Feira,1
+Sobreda,1
 São Pedro da Cova,1
 São Roque do Pico,1
 Vila Nova de Gais,1
