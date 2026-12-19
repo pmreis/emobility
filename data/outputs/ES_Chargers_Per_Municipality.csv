@@ -8,9 +8,9 @@ Murcia,133
 Zaragoza,127
 Málaga,119
 Alacant/Alicante,91
+"Palmas de Gran Canaria, Las",89
 Valladolid,82
 Vitoria-Gasteiz,80
-"Palmas de Gran Canaria, Las",79
 Granada,78
 Gijón,77
 Oviedo,75
@@ -56,12 +56,12 @@ Manresa,35
 Pamplona/Iruña,35
 Girona,34
 Huelva,34
+Mogán,34
 Puerto del Rosario,34
 Fuenlabrada,33
 Getafe,33
 Avilés,32
 Benidorm,32
-Mogán,32
 Vilafranca del Penedès,31
 Badajoz,30
 Sant Cugat del Vallès,30
@@ -72,6 +72,7 @@ Puerto de la Cruz,29
 Siero,29
 Torrejón de Ardoz,29
 Móstoles,28
+Telde,28
 Ávila,28
 Alcoi/Alcoy,27
 Leganés,27
@@ -122,10 +123,10 @@ Irun,17
 Mérida,17
 Ourense,17
 Rubí,17
-Telde,17
 Tortosa,17
 Tres Cantos,17
 Valdepeñas,17
+Agüimes,16
 Carcaixent,16
 Collado Villalba,16
 Fuengirola,16
@@ -135,6 +136,8 @@ Barberà del Vallès,15
 Camargo,15
 Carbajosa de la Sagrada,15
 Cuenca,15
+Gáldar,15
+Ingenio,15
 Miranda de Ebro,15
 Navalcarnero,15
 "Prat de Llobregat, El",15
@@ -166,7 +169,6 @@ Calatayud,13
 Cambrils,13
 "Eliana, l'",13
 "Escala, L'",13
-Ingenio,13
 Laujar de Andarax,13
 Mijas,13
 Ondara,13
@@ -210,7 +212,6 @@ Salt,11
 Santa Perpètua de Mogoda,11
 Xàbia/Jávea,11
 Abarán,10
-Agüimes,10
 Alcalá de Guadaíra,10
 "Alcora, l'",10
 Aldaia,10
@@ -218,6 +219,7 @@ Almussafes,10
 Aranjuez,10
 Arapiles,10
 Arrasate/Mondragón,10
+Arucas,10
 Ayamonte,10
 "Bañeza, La",10
 Burjassot,10
@@ -336,7 +338,6 @@ Daimiel,7
 Estella-Lizarra,7
 Formentera del Segura,7
 Gines,7
-Gáldar,7
 Haro,7
 Hernani,7
 Illescas,7
@@ -362,6 +363,7 @@ Sallent,7
 Sant Andreu de la Barca,7
 Sant Feliu de Buixalleu,7
 Sant Josep de sa Talaia,7
+Santa Lucía de Tirajana,7
 Santa Margalida,7
 Santa Marta de Tormes,7
 Santa Olalla del Cala,7
@@ -502,7 +504,6 @@ Sant Andreu de Llavaneres,5
 Sant Joan Despí,5
 Santa Cruz de Mudela,5
 Santa Eulària des Riu,5
-Santa Lucía de Tirajana,5
 Sanxenxo,5
 Tacoronte,5
 Teguise,5
@@ -519,6 +520,7 @@ Villares de la Reina,5
 Vinaròs,5
 Xinzo de Limia,5
 Abrera,4
+Agaete,4
 Aisa,4
 Ajalvir,4
 Albolote,4
@@ -533,7 +535,6 @@ Altable,4
 Andoain,4
 Archena,4
 Arteixo,4
-Arucas,4
 Atalaya del Cañavate,4
 Avinyonet del Penedès,4
 Azkoitia,4
@@ -618,6 +619,7 @@ San Martín del Rey Aurelio,4
 Sant Joan d'Alacant,4
 Sant Pere de Ribes,4
 Sant Pere de Riudebitlles,4
+Santa Brígida,4
 Santa Coloma de Gramenet,4
 Santa Susanna,4
 Santomera,4
@@ -646,6 +648,7 @@ Aiguaviva,3
 Albaida,3
 Alberic,3
 Alcanar,3
+"Aldea de San Nicolás, La",3
 "Aldea, L'",3
 Aldeanueva del Camino,3
 Alfara del Patriarca,3
@@ -827,6 +830,7 @@ Rincón de la Victoria,3
 Sabiñánigo,3
 Salobreña,3
 Salvaterra de Miño,3
+San Bartolomé de Tirajana,3
 San Martín de Valdeiglesias,3
 Sancti-Spíritus,3
 Sant Quirze de Besora,3
@@ -868,7 +872,6 @@ Zuera,3
 Abadiño,2
 Adamuz,2
 Adrada de Haza,2
-Agaete,2
 Agoncillo,2
 Aguadulce,2
 Aguilar de Codés,2
@@ -1175,7 +1178,9 @@ Sóller,2
 Tabernas,2
 Taboada,2
 Teià,2
+Tejeda,2
 Teresa de Cofrentes,2
+Teror,2
 Tiana,2
 Tordera,2
 Torelló,2
@@ -1329,6 +1334,7 @@ Arrankudiaga-Zollo,1
 Arroyo de la Luz,1
 Arróniz,1
 Artea,1
+Artenara,1
 Artesa de Segre,1
 Arzúa,1
 Ataquines,1
@@ -1577,6 +1583,7 @@ Fene,1
 Ferreruela de Huerva,1
 "Figuera, La",1
 Figueruelas,1
+Firgas,1
 Fitero,1
 Fondarella,1
 "Fondó de les Neus, el/Hondón de las Nieves",1
@@ -1923,7 +1930,6 @@ San Adrián,1
 San Andrés del Rabanedo,1
 San Asensio,1
 San Bartolomé,1
-San Bartolomé de Tirajana,1
 San Cebrián de Castro,1
 San Clemente,1
 San Esteban del Molar,1
@@ -1946,7 +1952,6 @@ Sant Julià de Vilatorta,1
 Sant Martí de Centelles,1
 Sant Mateu,1
 Sant Pere Pescador,1
-Santa Brígida,1
 Santa Bàrbara,1
 Santa Cilia,1
 Santa Coloma de Cervelló,1
@@ -1999,7 +2004,6 @@ Tavernes Blanques,1
 Tegueste,1
 Tembleque,1
 Teo,1
-Teror,1
 Teverga,1
 Tibi,1
 Tiebas-Muruarte de Reta,1
@@ -2057,6 +2061,7 @@ Valle Gran Rey,1
 Valle de Ancares,1
 Valle de Santa Ana,1
 Vallehermoso,1
+Valleseco,1
 Vallfogona de Ripollès,1
 Vallgorguina,1
 Vallmoll,1
@@ -2065,6 +2070,7 @@ Valseca,1
 Valverde,1
 Valverde de la Vera,1
 Valverde del Camino,1
+Vega de San Mateo,1
 Vega de Valcarce,1
 Velilla de San Antonio,1
 Vezdemarbán,1
