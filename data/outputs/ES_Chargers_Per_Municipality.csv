@@ -1,24 +1,24 @@
 City,Qty
-Madrid,606
+Madrid,615
 Barcelona,587
-Sevilla,209
+Sevilla,210
 Palma,173
-València,168
+València,169
 Murcia,133
-Zaragoza,127
-Málaga,119
+Zaragoza,128
+Málaga,120
 Alacant/Alicante,91
 "Palmas de Gran Canaria, Las",89
 Valladolid,82
 Vitoria-Gasteiz,80
-Granada,78
+Granada,79
 Gijón,77
 Oviedo,75
 Jerez de la Frontera,74
 Elx/Elche,69
-Córdoba,65
+Córdoba,66
 Alcobendas,56
-Pozuelo de Alarcón,55
+Pozuelo de Alarcón,56
 Tarragona,52
 Calvià,51
 Donostia/San Sebastián,51
@@ -29,18 +29,18 @@ Majadahonda,48
 Cartagena,47
 Marratxí,45
 Marbella,44
+Albacete,43
 Antequera,43
 "Hospitalet de Llobregat, L'",43
-Albacete,42
 Lleida,42
 Santa Cruz de Tenerife,42
 Santander,42
 Toledo,42
 Castelló de la Plana/Castellón de la Plana,41
+"Coruña, A",41
 Guadalajara,41
 León,41
 Salamanca,41
-"Coruña, A",40
 Logroño,40
 Sabadell,40
 Zamora,40
@@ -48,18 +48,18 @@ Mataró,39
 Orihuela,39
 Terrassa,39
 Alcalá de Henares,38
+Alcorcón,37
 Almería,37
 Bilbao,37
-Alcorcón,36
 Coslada,36
+Pamplona/Iruña,36
+Huelva,35
 Manresa,35
-Pamplona/Iruña,35
+Getafe,34
 Girona,34
-Huelva,34
 Mogán,34
 Puerto del Rosario,34
 Fuenlabrada,33
-Getafe,33
 Avilés,32
 Benidorm,32
 Vilafranca del Penedès,31
@@ -101,6 +101,7 @@ Torrent,21
 Derio,20
 "Ejido, El",20
 Galapagar,20
+Oropesa,20
 Reus,20
 Vic,20
 Alfafar,19
@@ -110,7 +111,6 @@ Barakaldo,19
 Cullera,19
 Martorell,19
 Mollet del Vallès,19
-Oropesa,19
 Rivas-Vaciamadrid,19
 Badalona,18
 Igualada,18
@@ -264,6 +264,7 @@ Naut Aran,9
 Ontinyent,9
 Rota,9
 San Cibrao das Viñas,9
+San Juan de Aznalfarache,9
 San Pedro del Pinatar,9
 Santa María del Camí,9
 Valdemoro,9
@@ -309,7 +310,6 @@ Puigcerdà,8
 Roses,8
 Salou,8
 San Fernando de Henares,8
-San Juan de Aznalfarache,8
 Tafalla,8
 Torrefarrera,8
 Valls,8
@@ -384,6 +384,7 @@ Almansa,6
 Almassora,6
 Almendralejo,6
 Arcos de la Frontera,6
+Arroyomolinos,6
 Banyeres de Mariola,6
 Barbastro,6
 Baza,6
@@ -449,7 +450,6 @@ Amorebieta-Etxano,5
 Andratx,5
 Arenys de Mar,5
 Ariza,5
-Arroyomolinos,5
 Atarfe,5
 Bailén,5
 Benaguasil,5
