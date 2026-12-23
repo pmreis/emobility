@@ -1,20 +1,19 @@
 ChargerId,OperatorAbb,OperatorName,City,Lat,Lon
-ALM-00111,MOT,Mota-Engil Renewing,Almada,38.644093,-9.23198
-AND-00036,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Anadia,40.454987,-8.453494
-CBR-00173,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Coimbra,40.25229,-8.43035
-LRS-00168,MOT,Mota-Engil Renewing,Loures,38.793232,-9.119747
-LRS-00183,MOT,Mota-Engil Renewing,Loures,38.84264,-9.197556
-LRS-00192,MOT,Mota-Engil Renewing,Loures,38.819305,-9.166861
-MFR-00065,MOT,Mota-Engil Renewing,Mafra,38.944084,-9.351747
-MOBI-LSB-02454,HRZ,"Powerdot, S.A",Lisboa,38.721367,-9.1611
-ODV-00062,HRZ,"Powerdot, S.A",Odivelas,38.782722,-9.192186
-ODV-00063,HRZ,"Powerdot, S.A",Odivelas,38.782722,-9.192186
-ODV-00064,HRZ,"Powerdot, S.A",Odivelas,38.782722,-9.192186
-ODV-00065,HRZ,"Powerdot, S.A",Odivelas,38.782722,-9.192186
-ODV-00067,HRZ,"Powerdot, S.A",Odivelas,38.782722,-9.192186
-ODV-00068,HRZ,"Powerdot, S.A",Odivelas,38.782722,-9.192186
-SEI-00021,EDP,EDP Comercial,Seia,40.420788,-7.704857
-TVD-00055,MOT,Mota-Engil Renewing,Torres Vedras,39.145428,-9.360477
-TVD-00071,MOT,Mota-Engil Renewing,Torres Vedras,39.093098,-9.264
-VGS-00013,HRZ,"Powerdot, S.A",Vagos,40.459213,-8.7015915
-VGS-00014,HRZ,"Powerdot, S.A",Vagos,40.459213,-8.7015915
+BRG-00152,INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",Braga,41.552,-8.420394
+BRG-00153,INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",Braga,41.552017,-8.420394
+CBC-00020,MOT,Mota-Engil Renewing,Cabeceiras de Basto,41.479416,-7.954476
+ILH-00034,ENB,"Enable Mobility Solutions, S.A.",Ílhavo,40.60592,-8.66249
+LAG-00006,SEG,SEGMA - Serviços de Engenharia Gestão e Manutenção Lda,"Lagoa, Azores",37.71359,-25.49648
+LSB-01181,EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",Lisboa,38.765438,-9.18452
+LSB-01182,EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",Lisboa,38.765438,-9.18452
+LSB-01322,EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",Lisboa,38.743866,-9.167435
+MFR-00075,EDP,EDP Comercial,Mafra,38.96561,-9.410249
+MOBI-LSB-00756,GLP,Galp Power OPC,Lisboa,38.702374,-9.176277
+ODV-00069,EDP,EDP Comercial,Odivelas,38.79427,-9.195494
+OLR-00004,PRI,"Prio.E Mobility Solutions, Lda",Oleiros,39.9196,-7.9132733
+PTG-00033,EDP,EDP Comercial,Portalegre,39.284958,-7.43448
+PTG-00034,EDP,EDP Comercial,Portalegre,39.284958,-7.43448
+SJM-00052,INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",São João da Madeira,40.90392,-8.489883
+SJM-00053,INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",São João da Madeira,40.903946,-8.489883
+SXL-00083,EDP,EDP Comercial,Seixal,38.63469,-9.14484
+SXL-00084,EDP,EDP Comercial,Seixal,38.634197,-9.14484

@@ -1,5 +1,5 @@
 City,Qty
-Lisboa,911
+Lisboa,915
 Cascais,486
 Porto,238
 Oeiras,195
@@ -8,7 +8,7 @@ Loulé,179
 Sintra,171
 Matosinhos,165
 Loures,153
-Braga,143
+Braga,145
 Vila Franca de Xira,137
 Leiria,134
 Albufeira,131
@@ -20,13 +20,13 @@ Viseu,111
 Montijo,104
 Torres Vedras,96
 Amadora,94
-Moita,90
+Moita,91
 Faro,83
 Santa Maria da Feira,82
-Setúbal,76
 Maia,75
+Seixal,75
+Setúbal,75
 Portimão,74
-Seixal,73
 Grândola,70
 Aveiro,69
 Santarém,69
@@ -35,8 +35,8 @@ Vila do Conde,69
 Beja,65
 Viana do Castelo,65
 Funchal,62
+Mafra,60
 Palmela,60
-Mafra,59
 Ovar,59
 Castelo Branco,56
 Gondomar,56
@@ -45,10 +45,10 @@ Figueira da Foz,53
 Guarda,51
 Covilhã,49
 Caldas da Rainha,48
-Odivelas,47
+Odivelas,48
+São João da Madeira,48
 Valongo,47
 Vila Real,47
-São João da Madeira,46
 Mealhada,45
 Vila Nova de Famalicão,45
 Alcobaça,44
@@ -68,10 +68,10 @@ Alcochete,33
 Felgueiras,32
 Póvoa de Varzim,32
 Silves,32
+Ílhavo,32
 Cantanhede,31
 Chaves,31
 Ponte de Lima,31
-Ílhavo,31
 Fundão,30
 Sesimbra,30
 "Lagoa, Faro",29
@@ -96,11 +96,11 @@ Oliveira de Azeméis,22
 Alenquer,21
 Oliveira do Bairro,21
 Ponta Delgada,21
+Portalegre,21
 Óbidos,21
 Abrantes,20
 Estremoz,19
 Mangualde,19
-Portalegre,19
 Santa Cruz,19
 Seia,19
 Tondela,19
@@ -140,6 +140,7 @@ Condeixa-a-Nova,12
 Melgaço,12
 Vila Pouca de Aguiar,12
 Batalha,11
+Cabeceiras de Basto,11
 Espinho,11
 Mirandela,11
 Monção,11
@@ -147,7 +148,6 @@ Ponte de Sôr,11
 Póvoa de Lanhoso,11
 Santa Comba Dão,11
 Terras de Bouro,11
-Cabeceiras de Basto,10
 Cinfães,10
 Idanha-a-Nova,10
 Montemor-o-Velho,10
@@ -193,6 +193,7 @@ Belmonte,6
 Cartaxo,6
 Câmara de Lobos,6
 Golegã,6
+"Lagoa, Azores",6
 Murtosa,6
 Penalva do Castelo,6
 Sabugal,6
@@ -208,9 +209,9 @@ Arouca,5
 Castelo de Paiva,5
 Castro Verde,5
 Ferreira do Zêzere,5
-"Lagoa, Azores",5
 Macedo de Cavaleiros,5
 Montalegre,5
+Oleiros,5
 São João da Pesqueira,5
 Tarouca,5
 Valpaços,5
@@ -231,7 +232,6 @@ Monchique,4
 Mondim de Basto,4
 Mortágua,4
 Moura,4
-Oleiros,4
 Ponte da Barca,4
 Porto Moniz,4
 Redondo,4
@@ -316,6 +316,7 @@ Mourão,2
 Mozelos,2
 Murça,2
 Mêda,2
+Nisa,2
 Nordeste,2
 Oiã,2
 Pampilhosa da Serra,2
@@ -355,7 +356,6 @@ Massama,1
 Mação,1
 Mesão Frio,1
 Monforte,1
-Nisa,1
 Odeceixe,1
 Paredes de Coura,1
 Pevidem,1

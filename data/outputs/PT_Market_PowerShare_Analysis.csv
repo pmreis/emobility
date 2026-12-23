@@ -1,31 +1,31 @@
 OperatorAbb,OperatorName,Total Power (kW)
-GLP,Galp Power OPC,190923
+GLP,Galp Power OPC,191287
 FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",186870
 HRZ,"Powerdot, S.A",176811
-EDP,EDP Comercial,163978
+EDP,EDP Comercial,165418
 CNT,"Modelo Continente Hipermercados, S.A.",80230
-ATL,"Atlante Infra Portugal, S.A",72779
+ATL,"Atlante Infra Portugal, S.A",72729
 TSL,Tesla,55950
 IOY,IONITY GmbH,41200
 TRK,WOWPLUG,36587
-MOT,Mota-Engil Renewing,32060
+MOT,Mota-Engil Renewing,32082
 REP,REPSOL PORTUGUESA LDA,30795
 HLX,"Helexia II Energy Services, Lda.",27288
-PRI,"Prio.E Mobility Solutions, Lda",23222
+PRI,"Prio.E Mobility Solutions, Lda",23582
 CPS,Cepsa Portuguesa Petroleos,21950
 GLG,Galpgeste,20002
 EPK,Telpark,13098
-ENB,"Enable Mobility Solutions, S.A.",11310
+ENB,"Enable Mobility Solutions, S.A.",11610
 DTE,"DTE, Instalacoes Especiais",10251
 IBD,"Iberdrola Clientes Portugal, Unipessoal, Lda",10205
 MLT,Mobiletric,9632
 ZUP,"Grupo Easycharger, SL",9622
 VIA,"Via Verde Transição Energética, S.A.",9075
 REM,MOTA-ENGIL REMO CHARGING S.A,6400
-EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",4632
+EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",4764
 ECI,ECOINSIDE,4542
 MOO,Siva - Sociedade de Importação de Veículos Automóveis,3511
-SEG,SEGMA - Serviços de Engenharia Gestão e Manutenção Lda,2941
+SEG,SEGMA - Serviços de Engenharia Gestão e Manutenção Lda,2985
 ACC,"ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA",2402
 EVI,EVIO - Electrical Mobility,2277
 KLS,"Kilometer Low Cost II Serviços, SA",2277
@@ -61,6 +61,7 @@ PRP,"PROPEL - PRODUTOS DE PETRÓLEO, LDA",286
 SDB,SodiBraga - Supermercados Lda,284
 PAR,Parinox Energia,268
 CGG,Cargga Inteligente,264
+INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",264
 PTE,"PETROTERMICA ENERGIA, S.A.",240
 MOB,MOBIE,223
 BLU,"Bluecharge, Lda",220
@@ -80,7 +81,6 @@ EPO,EPOCH,110
 SLX,SOLX,102
 CON,"ConectaMais, Lda",88
 EMT,"Emobtec - Tec. Mobilidade Elétrica, unipessoal Lda",88
-INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",88
 SLV,Silver Ridge - Asset Management,84
 AUC,Auchan Retail Portugal S.A,66
 SCR,Município de Santa Cruz,66
