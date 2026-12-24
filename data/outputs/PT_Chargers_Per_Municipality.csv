@@ -1,20 +1,20 @@
 City,Qty
-Lisboa,915
+Lisboa,918
 Cascais,486
 Porto,238
 Oeiras,195
 Vila Nova de Gaia,192
-Loulé,179
-Sintra,171
+Loulé,180
+Sintra,172
 Matosinhos,165
 Loures,153
 Braga,145
 Vila Franca de Xira,137
 Leiria,134
 Albufeira,131
+Almada,124
 Barreiro,124
 Guimarães,124
-Almada,122
 Coimbra,119
 Viseu,111
 Montijo,104
@@ -27,13 +27,13 @@ Maia,75
 Seixal,75
 Setúbal,75
 Portimão,74
+Vila do Conde,73
+Aveiro,70
 Grândola,70
-Aveiro,69
 Santarém,69
-Vila do Conde,69
 Évora,68
+Viana do Castelo,66
 Beja,65
-Viana do Castelo,65
 Funchal,62
 Mafra,60
 Palmela,60
@@ -60,8 +60,8 @@ Esposende,39
 Santo Tirso,39
 Ourém,38
 Pombal,38
+Nazaré,37
 Lagos,36
-Nazaré,36
 Barcelos,34
 Águeda,34
 Alcochete,33
@@ -73,8 +73,8 @@ Cantanhede,31
 Chaves,31
 Ponte de Lima,31
 Fundão,30
+"Lagoa, Faro",30
 Sesimbra,30
-"Lagoa, Faro",29
 Vila Real de Santo António,29
 Alcácer do Sal,28
 Amarante,28
@@ -99,11 +99,11 @@ Ponta Delgada,21
 Portalegre,21
 Óbidos,21
 Abrantes,20
+Tondela,20
 Estremoz,19
 Mangualde,19
 Santa Cruz,19
 Seia,19
-Tondela,19
 Vila Verde,19
 Aljustrel,18
 Lourinhã,18

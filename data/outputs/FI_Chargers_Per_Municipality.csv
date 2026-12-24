@@ -10,8 +10,8 @@ Oulu,135
 Hämeenlinna,94
 Vaasa,92
 Lahti,81
+Seinäjoki,77
 Lappeenranta,76
-Seinäjoki,76
 Rovaniemi,74
 Joensuu,69
 Kouvola,69
@@ -158,7 +158,6 @@ Sauvo,6
 Suomussalmi,6
 Tervakoski,6
 Toholampi,6
-UNKNOWN,6
 Vesilahti,6
 Vierumäki,6
 -,5
@@ -194,6 +193,7 @@ Taivalkoski,5
 Tammela,5
 Tervola,5
 Tohmajärvi,5
+UNKNOWN,5
 Enontekiö,4
 Haapavesi,4
 Honkajoki,4

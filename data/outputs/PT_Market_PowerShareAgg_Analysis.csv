@@ -1,17 +1,17 @@
 OperatorAbb,OperatorName,Total Power (kW)
-GRG,Grupo Galp (GLP+GLG+MLT),220921
+GRG,Grupo Galp (GLP+GLG+MLT),221086
 FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",186870
 HRZ,"Powerdot, S.A",176811
-EDP,EDP Comercial,165418
-CNT,"Modelo Continente Hipermercados, S.A.",80230
-ATL,"Atlante Infra Portugal, S.A",72729
+EDP,EDP Comercial,165964
+CNT,"Modelo Continente Hipermercados, S.A.",80620
+ATL,"Atlante Infra Portugal, S.A",73289
 TSL,Tesla,55950
 IOY,IONITY GmbH,41200
 TRK,WOWPLUG,36587
 MOT,Mota-Engil Renewing,32082
 REP,REPSOL PORTUGUESA LDA,30795
 HLX,"Helexia II Energy Services, Lda.",27288
-PRI,"Prio.E Mobility Solutions, Lda",23582
+PRI,"Prio.E Mobility Solutions, Lda",23642
 CPS,Cepsa Portuguesa Petroleos,21950
 EPK,Telpark,13098
 ENB,"Enable Mobility Solutions, S.A.",11610
@@ -19,7 +19,7 @@ DTE,"DTE, Instalacoes Especiais",10251
 IBD,"Iberdrola Clientes Portugal, Unipessoal, Lda",10205
 ZUP,"Grupo Easycharger, SL",9622
 VIA,"Via Verde Transição Energética, S.A.",9075
-REM,MOTA-ENGIL REMO CHARGING S.A,6400
+REM,MOTA-ENGIL REMO CHARGING S.A,7200
 EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",4764
 ECI,ECOINSIDE,4542
 MOO,Siva - Sociedade de Importação de Veículos Automóveis,3511
@@ -38,7 +38,7 @@ PLG,"e-Plug, Lda",1154
 LOG,uCharge,1141
 VEI,Veimonte Lda,1122
 HEX,"HEXAGONAL OCEAN, LDA",1092
-LUZ,"LUSIADAENERGIA, S.A.",782
+LUZ,"LUSIADAENERGIA, S.A.",1022
 HGP,"High Green Power, Unipessoal Lda.",756
 GLD,Gold Energy,613
 CIR,"Circuitos Energy Solutions, Lda.",604

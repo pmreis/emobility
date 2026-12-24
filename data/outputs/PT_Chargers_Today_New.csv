@@ -1,19 +1,15 @@
 ChargerId,OperatorAbb,OperatorName,City,Lat,Lon
-BRG-00152,INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",Braga,41.552,-8.420394
-BRG-00153,INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",Braga,41.552017,-8.420394
-CBC-00020,MOT,Mota-Engil Renewing,Cabeceiras de Basto,41.479416,-7.954476
-ILH-00034,ENB,"Enable Mobility Solutions, S.A.",Ílhavo,40.60592,-8.66249
-LAG-00006,SEG,SEGMA - Serviços de Engenharia Gestão e Manutenção Lda,"Lagoa, Azores",37.71359,-25.49648
-LSB-01181,EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",Lisboa,38.765438,-9.18452
-LSB-01182,EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",Lisboa,38.765438,-9.18452
-LSB-01322,EML,"EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",Lisboa,38.743866,-9.167435
-MFR-00075,EDP,EDP Comercial,Mafra,38.96561,-9.410249
-MOBI-LSB-00756,GLP,Galp Power OPC,Lisboa,38.702374,-9.176277
-ODV-00069,EDP,EDP Comercial,Odivelas,38.79427,-9.195494
-OLR-00004,PRI,"Prio.E Mobility Solutions, Lda",Oleiros,39.9196,-7.9132733
-PTG-00033,EDP,EDP Comercial,Portalegre,39.284958,-7.43448
-PTG-00034,EDP,EDP Comercial,Portalegre,39.284958,-7.43448
-SJM-00052,INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",São João da Madeira,40.90392,-8.489883
-SJM-00053,INT,"Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",São João da Madeira,40.903946,-8.489883
-SXL-00083,EDP,EDP Comercial,Seixal,38.63469,-9.14484
-SXL-00084,EDP,EDP Comercial,Seixal,38.634197,-9.14484
+ALM-00178,EDP,EDP Comercial,Almada,38.68453,-9.147283
+ALM-00179,EDP,EDP Comercial,Almada,38.684513,-9.147321
+CNT-9587PR0005,CNT,"Modelo Continente Hipermercados, S.A.",Sintra,38.754925,-9.253184
+LGA-00048,LUZ,"LUSIADAENERGIA, S.A.","Lagoa, Faro",37.126087,-8.452843
+LLE-00267,LUZ,"LUSIADAENERGIA, S.A.",Loulé,37.092754,-8.039486
+LSB-01559,GLP,Galp Power OPC,Lisboa,38.697178,-9.187817
+LSB-01560,GLP,Galp Power OPC,Lisboa,38.697178,-9.187817
+LSB-01561,GLP,Galp Power OPC,Lisboa,38.697178,-9.187817
+NZR-00057,ATL,"Atlante Infra Portugal, S.A",Nazaré,39.59629,-9.07191
+TND-00025,GLP,Galp Power OPC,Tondela,40.52481,-8.085559
+VCD-00067,ATL,"Atlante Infra Portugal, S.A",Vila do Conde,41.299667,-8.705062
+VCD-00075,ATL,"Atlante Infra Portugal, S.A",Vila do Conde,41.299667,-8.705062
+VCD-00085,EDP,EDP Comercial,Vila do Conde,41.36529,-8.749528
+VCT-00078,REM,MOTA-ENGIL REMO CHARGING S.A,Viana do Castelo,41.649822,-8.774688
