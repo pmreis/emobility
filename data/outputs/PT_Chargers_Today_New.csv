@@ -1,3 +1,6 @@
 ChargerId,OperatorAbb,OperatorName,City,Lat,Lon
-MTJ-00143,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Montijo,38.693974,-8.947379
-MTJ-00144,FCT,"CHARGING TOGETHER, UNIPESSOAL LDA",Montijo,38.693974,-8.947379
+CNT-0381PR0001,CNT,"Modelo Continente Hipermercados, S.A.",Lamego,41.101242,-7.816808
+CNT-0381PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Lamego,41.101242,-7.816808
+CNT-0381PR0003,CNT,"Modelo Continente Hipermercados, S.A.",Lamego,41.101242,-7.816808
+CNT-8765PR0003,CNT,"Modelo Continente Hipermercados, S.A.",Lisboa,38.720882,-9.153351
+CNT-9587PR0006,CNT,"Modelo Continente Hipermercados, S.A.",Sintra,38.754925,-9.253184
