@@ -1,12 +1,12 @@
 City,Qty
 Helsinki,528
-Tampere,254
-Vantaa,225
-Espoo,197
+Tampere,258
+Vantaa,227
+Espoo,196
 Turku,172
 Jyväskylä,161
 Kuopio,153
-Oulu,135
+Oulu,137
 Hämeenlinna,94
 Vaasa,92
 Lahti,81
@@ -33,13 +33,13 @@ Kaarina,34
 Kerava,34
 Raisio,34
 Nokia,31
-Ylöjärvi,31
 Kangasala,30
 Pirkkala,30
+Ylöjärvi,30
 Varkaus,29
 Lohja,28
+Riihimäki,27
 Salo,27
-Riihimäki,26
 TURKU,26
 Iisalmi,25
 Lempäälä,25
@@ -83,6 +83,7 @@ Kitee,12
 Nakkila,12
 Oulainen,12
 Pyhäjärvi,12
+Siilinjärvi,12
 Uusikaupunki,12
 Kausala,11
 Keuruu,11
@@ -92,7 +93,7 @@ Loimaa,11
 Loviisa,11
 Orimattila,11
 Parkano,11
-Siilinjärvi,11
+Siikalatva,11
 Sodankylä,11
 Haapajärvi,10
 Hollola,10
@@ -101,7 +102,6 @@ Inkoo,10
 Kokemäki,10
 Laukaa,10
 Mariehamn,10
-Siikalatva,10
 Eurajoki,9
 Inari,9
 Kaustinen,9
@@ -123,6 +123,7 @@ Piikkiö,8
 Pyhtää,8
 Rajamäki,8
 Salla,8
+Somero,8
 Sotkamo,8
 Alajärvi,7
 Aura,7
@@ -137,7 +138,6 @@ Mäntyharju,7
 Nurmes,7
 Pielavesi,7
 Ranua,7
-Somero,7
 Unknown,7
 Vuokatti,7
 Vääksy,7
