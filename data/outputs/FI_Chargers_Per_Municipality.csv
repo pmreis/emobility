@@ -1,14 +1,14 @@
 City,Qty
 Helsinki,528
 Tampere,258
-Vantaa,227
+Vantaa,226
 Espoo,196
-Turku,172
+Turku,173
 Jyväskylä,161
 Kuopio,153
 Oulu,137
 Hämeenlinna,94
-Vaasa,92
+Vaasa,91
 Lahti,81
 Seinäjoki,77
 Lappeenranta,76
@@ -110,6 +110,7 @@ Lieksa,9
 Pieksämäki,9
 Pälkäne,9
 Raasepori,9
+Sotkamo,9
 Suonenjoki,9
 Turenki,9
 Viitasaari,9
@@ -124,7 +125,6 @@ Pyhtää,8
 Rajamäki,8
 Salla,8
 Somero,8
-Sotkamo,8
 Alajärvi,7
 Aura,7
 HELSINKI,7
@@ -144,6 +144,7 @@ Vääksy,7
 Ähtäri,7
 Hartola,6
 Haukipudas,6
+Heinävesi,6
 Ii,6
 Iitti,6
 Isokyrö,6
@@ -164,7 +165,6 @@ Vierumäki,6
 Akaa,5
 EURA,5
 Eura,5
-Heinävesi,5
 Iittala,5
 Ilmajoki,5
 Inkeroinen,5
@@ -258,6 +258,7 @@ Posio,3
 Punkalaidun,3
 Rantasalmi,3
 Ruokolahti,3
+Siikainen,3
 Simo,3
 Sonkajärvi,3
 TAMPERE,3
@@ -269,6 +270,7 @@ Vihtavuori,3
 Vimpeli,3
 Ylihärmä,3
 Ypäjä,3
+Alastaro,2
 Eckerö,2
 Eno,2
 Espoonlahti,2
@@ -332,7 +334,6 @@ Rusko,2
 SIRKKA,2
 Saarijärvi,2
 Saariselkä,2
-Siikainen,2
 Sulkava,2
 Söderkulla,2
 Teuva,2
@@ -356,7 +357,6 @@ Yläne,2
 96400,1
 AKAA,1
 Alahärmä,1
-Alastaro,1
 Alavieska,1
 Anjalankoski,1
 Arkkukari,1
@@ -515,6 +515,7 @@ Reijola,1
 Replot,1
 Revonlahti,1
 Riistavesi,1
+Ristijärvi,1
 Ruka,1
 Ruovesi,1
 Ruutana,1

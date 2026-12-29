@@ -1,6 +1,2 @@
 ChargerId,OperatorAbb,OperatorName,City,Lat,Lon
-CNT-0381PR0001,CNT,"Modelo Continente Hipermercados, S.A.",Lamego,41.101242,-7.816808
-CNT-0381PR0002,CNT,"Modelo Continente Hipermercados, S.A.",Lamego,41.101242,-7.816808
-CNT-0381PR0003,CNT,"Modelo Continente Hipermercados, S.A.",Lamego,41.101242,-7.816808
-CNT-8765PR0003,CNT,"Modelo Continente Hipermercados, S.A.",Lisboa,38.720882,-9.153351
-CNT-9587PR0006,CNT,"Modelo Continente Hipermercados, S.A.",Sintra,38.754925,-9.253184
+OER-00307,EDP,EDP Comercial,Oeiras,38.704895,-9.295008
