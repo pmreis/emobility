@@ -1,5 +1,5 @@
 City,Qty
-Madrid,615
+Madrid,616
 Barcelona,587
 Sevilla,210
 Palma,173
@@ -48,7 +48,7 @@ Mataró,39
 Orihuela,39
 Terrassa,39
 Alcalá de Henares,38
-Alcorcón,37
+Alcorcón,38
 Almería,37
 Bilbao,37
 Coslada,36
@@ -92,9 +92,10 @@ Sant Lluís,24
 "Rozas de Madrid, Las",23
 Ciutadella de Menorca,22
 Cáceres,22
+Palencia,22
 Tudela,22
+Vic,22
 Gandia,21
-Palencia,21
 San Cristóbal de La Laguna,21
 Torrent,21
 "Castell d´Aro, Platja d´Aro i s´Agaró",20
@@ -103,7 +104,6 @@ Derio,20
 Galapagar,20
 Oropesa,20
 Reus,20
-Vic,20
 Alfafar,19
 Algeciras,19
 Arona,19
@@ -185,6 +185,7 @@ Arrecife,12
 Elda,12
 Huesca,12
 Jaén,12
+Lebrija,12
 Maó,12
 Motril,12
 Ripoll,12
@@ -223,14 +224,15 @@ Arucas,10
 Ayamonte,10
 "Bañeza, La",10
 Burjassot,10
+Castellbisbal,10
 Colmenar Viejo,10
 Conil de la Frontera,10
 Isla Cristina,10
-Lebrija,10
 Linares,10
 Mesas de Ibor,10
 Moixent/Mogente,10
 Mont-roig del Camp,10
+"Montmell, El",10
 "Roca del Vallès, La",10
 Ronda,10
 Roquetas de Mar,10
@@ -249,17 +251,17 @@ Benavente,9
 Burlada/Burlata,9
 Canet d'En Berenguer,9
 Castellar del Vallès,9
-Castellbisbal,9
 Chiva,9
 "Escorial, El",9
 Guarromán,9
 Hellín,9
 Huétor Tájar,9
 Ibi,9
+Llanes,9
 Llucmajor,9
 Manzanares,9
 Monachil,9
-"Montmell, El",9
+Moratalla,9
 Naut Aran,9
 Ontinyent,9
 Rota,9
@@ -279,6 +281,7 @@ Antigua,8
 Arratzua-Ubarrundia,8
 Aspe,8
 Azuqueca de Henares,8
+Cacín,8
 Caldes de Montbui,8
 Calonge i Sant Antoni,8
 Calp,8
@@ -295,9 +298,7 @@ Gavà,8
 Granadilla de Abona,8
 Huércal de Almería,8
 Jaca,8
-Llanes,8
 "Línea de la Concepción, La",8
-Moratalla,8
 Muskiz,8
 Mutxamel,8
 Narón,8
@@ -326,7 +327,6 @@ Berga,7
 Bormujos,7
 Bunyola,7
 Cabrera de Mar,7
-Cacín,7
 Calafell,7
 Caldes de Malavella,7
 Camas,7
@@ -467,6 +467,7 @@ Campoo de Enmedio,5
 Carreño,5
 Casar de Cáceres,5
 Ciempozuelos,5
+Cistérniga,5
 Cofrentes,5
 Constantí,5
 Cornellà del Terri,5
@@ -502,6 +503,7 @@ Sallent de Gállego,5
 San Roque,5
 Sant Andreu de Llavaneres,5
 Sant Joan Despí,5
+Sant Pere de Ribes,5
 Santa Cruz de Mudela,5
 Santa Eulària des Riu,5
 Sanxenxo,5
@@ -554,7 +556,6 @@ Canfranc,4
 Cassà de la Selva,4
 Cercedilla,4
 Cieza,4
-Cistérniga,4
 Cúllar,4
 Daya Vieja,4
 Deltebre,4
@@ -601,6 +602,7 @@ Olocau,4
 Olías del Rey,4
 Os de Balaguer,4
 Palau-solità i Plegamans,4
+Parets del Vallès,4
 Pilar de la Horadada,4
 "Pla de Santa Maria, El",4
 "Pobla de Vallbona, la",4
@@ -617,7 +619,6 @@ Rojales,4
 Saelices,4
 San Martín del Rey Aurelio,4
 Sant Joan d'Alacant,4
-Sant Pere de Ribes,4
 Sant Pere de Riudebitlles,4
 Santa Brígida,4
 Santa Coloma de Gramenet,4
@@ -661,6 +662,7 @@ Almoines,3
 Almuradiel,3
 Altsasu/Alsasua,3
 Amer,3
+"Ametlla del Vallès, L'",3
 "Ampolla, L'",3
 Arahal,3
 Arama,3
@@ -806,7 +808,6 @@ Palafrugell,3
 "Palma del Condado, La",3
 Palol de Revardit,3
 Paracuellos de Jarama,3
-Parets del Vallès,3
 Pastrana,3
 Pedrajas de San Esteban,3
 Perafort,3
@@ -915,7 +916,6 @@ Almudaina,2
 Alquézar,2
 Altafulla,2
 Ames,2
-"Ametlla del Vallès, L'",2
 Andorra,2
 Anento,2
 Antas,2
